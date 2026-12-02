@@ -131,7 +131,7 @@
   <li><b>Compare with a recent baseline</b> (5 s moving average). The baseline stops updating while something is happening, is restored to its last clean value after a passer-by has left, and is kept fixed while a dark patch stays near the corner (a person standing just out of sight).</li>
   <li><b>Summarise</b> each frame into 12 features: how much and how fast the floor darkens, for how long, where the darkening is, how it compares with the reference patch, and the current noise level.</li>
   <li><b>Score</b> each frame with a random forest (200 trees). The input never contains the label.</li>
-  <li><b>Alarm</b> when the score stays above the threshold for 3 consecutive frames; no repeat alarm for 3 s.</li>
+  <li><b>Alarm</b> when the score stays above the threshold for 3 consecutive frames; no repeat alarm for 3 s. (Results 4 adds two more conditions, chosen after seeing results.)</li>
 </ol>
 <p>Every step uses only past and current frames, so the same code runs on recorded files and on the live camera.</p>
 <h3>How we evaluated</h3>
@@ -170,7 +170,25 @@
 </figure>
 <p>We first searched for weak spots by adding real recorded shadows into other moments of our recordings (synthetic tests), then staged those situations for real at a new corner. Reality agreed with the synthetic tests for a passer-by and a person standing at the corner, but was worse for crowds: the synthetic test predicted 39% detection with people moving on the visible side, while the real recording gave 0 / 6. Over all 26 staged approaches, the locked system detected 16. Adding more data or larger models did not fix these cases, which is why we changed the preprocessing rather than the classifier.</p>
 
-<h3>4. Examples</h3>
+<h3>4. A stricter alarm rule (added after seeing results)</h3>
+<p>Many of the remaining false alarms came right after a person had left: someone who walked from the visible side into the hidden corridor, or who stood just out of sight and then turned away, leaves a dark patch that the locked system can take for an approach. After looking at these recordings, we added two conditions to the alarm, without changing the model, features or thresholds:</p>
+<ul>
+  <li>an alarm may fire only while the floor is still getting darker (over the last 0.5 s), and</li>
+  <li>within 6 s of the previous alarm, it may not fire again while the darkening is fading (over the last 1 s).</li>
+</ul>
+<div class="table-wrap"><table>
+  <tr><th>Recordings</th><th>Locked system</th><th>+ alarm rule</th></tr>
+  <tr><td>Main corner, 120 approaches: detected / median lead</td><td class="num">119 / 120, 1.51 s</td><td class="num">119 / 120, 1.51 s</td></tr>
+  <tr><td>Main corner: false alarms, quiet / distractors</td><td class="num">9 / 25</td><td class="num">9 / 22</td></tr>
+  <tr><td>New corners B, C, D and the 26 staged approaches: detected / median lead</td><td class="num">59 / 69, 1.94 s</td><td class="num">59 / 69, 1.84 s</td></tr>
+  <tr><td>Same recordings: false alarms</td><td class="num">20</td><td class="num">16</td></tr>
+  <tr><td>Person walks from the visible side into the hidden corridor: false alarms</td><td class="num">2</td><td class="num">0</td></tr>
+  <tr><td>Person stands out of sight, then walks away (6 times): warned while standing / false alarms after turning away</td><td class="num">6 / 6, 4</td><td class="num">6 / 6, 2</td></tr>
+  <tr><td>Person waits at the corner, then steps out (4 times): detected / median lead</td><td class="num">4 / 4, 1.09 s</td><td class="num">4 / 4, 0.67 s</td></tr>
+</table></div>
+<p>The rule lost no detections and removed 4 of the 20 false alarms on the new-corner recordings (3 of 25 with distractors at the main corner). Its cost is a later warning for a person who waits at the corner, whose shadow barely changes. Because the rule was chosen after seeing these recordings, these numbers are re-counts on data we had already looked at: they show that the rule costs no detections there, not that it will reduce false alarms on new data. All results on unseen data above (43 / 43, 16 / 26) are from the locked system. Code: <code>code/final/v2/rule_seen.py</code>.</p>
+
+<h3>5. Examples</h3>
 <!-- VIDEOS (to add): each clip must end before a face is recognisable, or be blurred. Show the camera view and the alarm state side by side. -->
 <div class="gallery">
   <div><video src="assets/clip_approach_bl.webm" poster="assets/clip_approach_bl_poster.jpg" controls muted playsinline style="width:100%;border-radius:6px"></video><p>Main corner, bright floor: the alarm fires 2.3 s before the person's foot appears (clip ends there; a training session, shown as an illustration).</p></div>
@@ -178,7 +196,7 @@
   <div><video src="assets/clip_lights.webm" poster="assets/clip_lights_poster.jpg" controls muted playsinline style="width:100%;border-radius:6px"></video><p>All ceiling lights switched off for about 11 s and back on, nobody in the scene: no alarm, because the reference patch changes together with the floor.</p></div>
 </div>
 
-<h3>5. Failure cases</h3>
+<h3>6. Failure cases</h3>
 <div class="gallery">
   <div><div class="placeholder">Video: two people walking near the floor area</div><p>The hidden person is missed (0 / 6): visible people dominate the floor signal.</p></div>
   <div><div class="placeholder">Video: shadow on the reference patch</div><p>A person standing next to the reference patch darkens it by 13.5%; 2 of 4 approaches detected.</p></div>
@@ -197,7 +215,7 @@
 <ul>
   <li>Of the three unseen corners, two were recorded at night and one in daytime, all with strong shadows and one or two walkers; we did not test new corners with faint shadows.</li>
   <li>Each failure situation has only 4–6 approaches, so the confidence intervals are wide.</li>
-  <li>People moving near the observed floor, or a shadow on the reference patch, defeat the method, and people nearby cause false alarms (13 in 4.9 min of normal time at corner D).</li>
+  <li>People moving near the observed floor, or a shadow on the reference patch, defeat the method, and people nearby cause false alarms (13 in 4.9 min of normal time at corner D; 10 with the alarm rule in Results 4, counted after seeing the data).</li>
   <li>One camera model, one camera height (1 m), fluorescent ceiling lights mounted about 2.7 m high at the main corner. Higher ceilings give shorter shadows and less warning.</li>
   <li>Not tested on a robot.</li>
   <li>Before locking, we found and fixed a bug in our own evaluation (aborted trials were counted as false alarms). This change was made after seeing results and is reported as such.</li>
