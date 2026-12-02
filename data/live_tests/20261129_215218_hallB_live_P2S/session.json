@@ -1,0 +1,511 @@
+{
+  "program": "recorder.py",
+  "version": "0.5 (2026-11-02)",
+  "computer": "영재",
+  "args": {
+    "camera": 1,
+    "source": null,
+    "location": "hallB",
+    "condition": "live",
+    "walkers": [],
+    "repeats": 0,
+    "seed": null,
+    "fourcc": "MJPG",
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "exposure": null,
+    "data_root": "C:\\shadow_data",
+    "pilot": false,
+    "detect": true,
+    "detect_show": "m2",
+    "no_sound": false,
+    "tag": "P2S",
+    "duration": null
+  },
+  "location": "hallB",
+  "condition": "live",
+  "walkers": [],
+  "repeats": 0,
+  "trial_seed": null,
+  "source": {
+    "type": "camera",
+    "index": 1,
+    "applied_manual_values": {
+      "camera_name": "HD Pro Webcam C920",
+      "saved_at": "2026-10-27 18:13:33",
+      "items": {
+        "exposure": {
+          "want": -6,
+          "got": -6,
+          "auto": false,
+          "hr": 0
+        },
+        "white_balance": {
+          "want": 4385,
+          "got": 4385,
+          "auto": false,
+          "hr": 0
+        },
+        "focus": {
+          "want": 39,
+          "got": 39,
+          "auto": false,
+          "hr": 0
+        },
+        "zoom": {
+          "want": 100,
+          "got": 100,
+          "auto": false,
+          "hr": 0
+        },
+        "pan": {
+          "want": 0,
+          "got": 0,
+          "auto": false,
+          "hr": 0
+        },
+        "tilt": {
+          "want": 0,
+          "got": 0,
+          "auto": false,
+          "hr": 0
+        },
+        "brightness": {
+          "want": 128,
+          "got": 128,
+          "auto": false,
+          "hr": 0
+        },
+        "contrast": {
+          "want": 128,
+          "got": 128,
+          "auto": false,
+          "hr": 0
+        },
+        "saturation": {
+          "want": 128,
+          "got": 128,
+          "auto": false,
+          "hr": 0
+        },
+        "sharpness": {
+          "want": 128,
+          "got": 128,
+          "auto": false,
+          "hr": 0
+        },
+        "backlight": {
+          "want": 0,
+          "got": 0,
+          "auto": false,
+          "hr": 0
+        },
+        "powerline": {
+          "want": 2,
+          "got": 2,
+          "auto": false,
+          "hr": true
+        },
+        "low_light_compensation": {
+          "want": 0,
+          "got": 0,
+          "auto": false,
+          "hr": true
+        },
+        "gain": {
+          "want": 6,
+          "got": 6,
+          "auto": false,
+          "hr": 0,
+          "written": 7
+        }
+      },
+      "ok": true
+    },
+    "settings_at_open": {
+      "directshow": {
+        "name": "HD Pro Webcam C920",
+        "camera_control": {
+          "pan": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "default": 0
+          },
+          "tilt": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "default": 0
+          },
+          "zoom": {
+            "value": 100,
+            "auto": false,
+            "can_auto": false,
+            "min": 100,
+            "max": 500,
+            "step": 1,
+            "default": 100
+          },
+          "exposure": {
+            "value": -6,
+            "auto": false,
+            "can_auto": true,
+            "min": -11,
+            "max": -2,
+            "step": 1,
+            "default": -6
+          },
+          "focus": {
+            "value": 39,
+            "auto": false,
+            "can_auto": true,
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "default": 0
+          }
+        },
+        "video_proc_amp": {
+          "brightness": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "contrast": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "saturation": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "sharpness": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "white_balance": {
+            "value": 4385,
+            "auto": false,
+            "can_auto": true,
+            "min": 2800,
+            "max": 7500,
+            "step": 1,
+            "default": 5000
+          },
+          "backlight": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "default": 0
+          },
+          "gain": {
+            "value": 6,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 0
+          }
+        },
+        "ks": {
+          "powerline": 2,
+          "low_light_compensation": 0
+        },
+        "powerline": 2
+      },
+      "opencv": {
+        "CAP_PROP_AUTOFOCUS": 2.0,
+        "CAP_PROP_AUTO_EXPOSURE": -1.0,
+        "CAP_PROP_AUTO_WB": 0.0,
+        "CAP_PROP_BACKLIGHT": 0.0,
+        "CAP_PROP_BRIGHTNESS": 128.0,
+        "CAP_PROP_CONTRAST": 128.0,
+        "CAP_PROP_CONVERT_RGB": 1.0,
+        "CAP_PROP_EXPOSURE": -6.0,
+        "CAP_PROP_FOCUS": 39.0,
+        "CAP_PROP_GAIN": 6.0,
+        "CAP_PROP_GAMMA": -1.0,
+        "CAP_PROP_HUE": -1.0,
+        "CAP_PROP_SATURATION": 128.0,
+        "CAP_PROP_SHARPNESS": 128.0,
+        "CAP_PROP_WB_TEMPERATURE": 4385.0,
+        "CAP_PROP_ZOOM": 100.0
+      },
+      "stream": {
+        "width": 1280,
+        "height": 720,
+        "fourcc": "MJPG",
+        "fps_reported": 30.0
+      }
+    }
+  },
+  "requested": {
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "fourcc": "MJPG"
+  },
+  "regions": {
+    "location": "hallB",
+    "frame_size": [
+      1280,
+      720
+    ],
+    "grid": {
+      "rows": 4,
+      "cols": 4
+    },
+    "roi_points": [
+      [
+        746.0,
+        480.0
+      ],
+      [
+        446.0,
+        482.0
+      ],
+      [
+        481.0,
+        412.0
+      ],
+      [
+        706.0,
+        404.0
+      ]
+    ],
+    "reference_rect": [
+      580,
+      579,
+      100,
+      127
+    ],
+    "entry_rect": [
+      684,
+      113,
+      53,
+      282
+    ],
+    "cell_pixels": [
+      1856,
+      1670,
+      1539,
+      1439,
+      1461,
+      1372,
+      1277,
+      1173,
+      1145,
+      1062,
+      966,
+      934,
+      1004,
+      955,
+      899,
+      856
+    ],
+    "cell_order": "칸 번호 = 행 x cols + 열. 행 0 = 1·2번 꼭짓점(아래) 쪽, 열 0 = 1·4번 꼭짓점(왼쪽) 쪽",
+    "linear_gamma": 2.2
+  },
+  "takes": [
+    {
+      "take": 1,
+      "frames_csv": "frames.csv",
+      "videos": [
+        {
+          "file": "video_000.avi",
+          "writing_to": null,
+          "first_frame": 0,
+          "frames": 5700
+        }
+      ],
+      "codec": {
+        "fourcc": "MJPG",
+        "backend": "CV_MJPEG",
+        "quality": 95,
+        "segment_seconds": 300,
+        "segment_bytes": 3000000000.0
+      },
+      "t_start": 330019.8144931,
+      "wall_start": "2026-11-29T21:52:33.662",
+      "camera_at_start": {
+        "name": "HD Pro Webcam C920",
+        "camera_control": {
+          "pan": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "default": 0
+          },
+          "tilt": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": -10,
+            "max": 10,
+            "step": 1,
+            "default": 0
+          },
+          "zoom": {
+            "value": 100,
+            "auto": false,
+            "can_auto": false,
+            "min": 100,
+            "max": 500,
+            "step": 1,
+            "default": 100
+          },
+          "exposure": {
+            "value": -6,
+            "auto": false,
+            "can_auto": true,
+            "min": -11,
+            "max": -2,
+            "step": 1,
+            "default": -6
+          },
+          "focus": {
+            "value": 39,
+            "auto": false,
+            "can_auto": true,
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "default": 0
+          }
+        },
+        "video_proc_amp": {
+          "brightness": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "contrast": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "saturation": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "sharpness": {
+            "value": 128,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 128
+          },
+          "white_balance": {
+            "value": 4385,
+            "auto": false,
+            "can_auto": true,
+            "min": 2800,
+            "max": 7500,
+            "step": 1,
+            "default": 5000
+          },
+          "backlight": {
+            "value": 0,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 1,
+            "step": 1,
+            "default": 0
+          },
+          "gain": {
+            "value": 6,
+            "auto": false,
+            "can_auto": false,
+            "min": 0,
+            "max": 255,
+            "step": 1,
+            "default": 0
+          }
+        },
+        "ks": {
+          "powerline": 2,
+          "low_light_compensation": 0
+        },
+        "powerline": 2
+      },
+      "live": {
+        "file": "live_scores.csv",
+        "target": "평상시 12/h",
+        "thresholds": {
+          "m0": 18.5,
+          "m1": 4.2,
+          "m2": 1.9
+        },
+        "shown": "m2",
+        "models": {
+          "m1": "2026-11-01T00:49:35",
+          "m2": "2026-11-01T14:04:03"
+        }
+      },
+      "t_stop": 330210.30123,
+      "wall_stop": "2026-11-29T21:55:44.149",
+      "stop_reason": "quit",
+      "frames": 5700,
+      "measured": {
+        "frames": 5700,
+        "fps": 29.92891314378713,
+        "interval_ms_median": 32.06379996845499,
+        "interval_ms_max": 67.56950000999495,
+        "long_gaps": 109,
+        "dropped_est": 2
+      }
+    }
+  ],
+  "updated_at": "2026-11-29T21:55:44.152",
+  "ended": null
+}

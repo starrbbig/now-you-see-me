@@ -1,0 +1,12 @@
+11/24 재현 확인: 저장소 final/v2에서 build_raw.py로 원자료를 새로 만들고 run_int.py를 다시 돌린 결과를
+11/21 원본(진석 노트북 임시 폴더 final_fix/integrated/out)과 비교했다. 같은 진석 노트북이다(다른 노트북 재현은 아직).
+원자료(cache/raw.pkl)는 원본과 녹화 19개의 모든 값(t, lref, lc, px, cls, trials, people, events, glob)이 같았다.
+log.txt는 걸린 시간 표시만 지우고 줄 단위로, summary.json·summary_e0.json은 값 전체를 비교했다.
+
+v1: summary.json 같음, summary_e0.json 같음, log.txt 같음 (114줄)
+v2nb8: summary.json 같음, summary_e0.json 같음, log.txt 같음 (114줄)
+v2nb8_aug: summary.json 같음, summary_e0.json 같음, log.txt 같음 (121줄)
+
+결론: 모두 같다. 저장소 코드만으로 11/21 숫자가 그대로 다시 나온다.
+
+live_int.py v1 v2nb8(11/3 실시간 54회, 4폴더만)도 다시 돌려 out/log_live.txt와 같은 숫자를 확인했다(M2H v1 52/54·평상시 0회, v2 52/54·1회).

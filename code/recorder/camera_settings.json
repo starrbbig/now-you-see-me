@@ -1,0 +1,20 @@
+{
+  "camera_name": "HD Pro Webcam C920",
+  "saved_at": "2026-10-27 18:13:33",
+  "manual": {
+    "exposure": -6,
+    "white_balance": 4385,
+    "focus": 39,
+    "zoom": 100,
+    "pan": 0,
+    "tilt": 0,
+    "brightness": 128,
+    "contrast": 128,
+    "saturation": 128,
+    "sharpness": 128,
+    "backlight": 0,
+    "powerline": 2,
+    "low_light_compensation": 0,
+    "gain": 6
+  }
+}

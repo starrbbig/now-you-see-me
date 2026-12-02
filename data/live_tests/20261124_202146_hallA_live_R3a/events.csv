@@ -1,0 +1,4 @@
+﻿t_perf,wall_time,take,frame,event,value,trial_no,plan_no,walker,speed,path
+537842.369056,2026-11-24T20:21:57.987,,,regions_changed,roi_hallA.json,,,,,
+537865.307616,2026-11-24T20:22:20.926,1,0,rec_start,,,,,,
+538074.084098,2026-11-24T20:25:49.702,1,6248,quit,,,,,,

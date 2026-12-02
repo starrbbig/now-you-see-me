@@ -1,0 +1,601 @@
+﻿session,take,t_on_from_take_start,class_at_on,M0_fresh_5,M0_cont_5,M0_fresh_10,M0_cont_10,M0_fresh_first,M1_fresh_5,M1_cont_5,M1_fresh_10,M1_cont_10,M1_fresh_first,M2_fresh_5,M2_cont_5,M2_fresh_10,M2_cont_10,M2_fresh_first
+20261029_1638_hallA_S1,1,381.89,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,844.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,8.42,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,14.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,23.62,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,323.92,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,812.93,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,18.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,9.97,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,112.61,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,16.7,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,22.37,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,135.17,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,7.78,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,245.49,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,20.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,207.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,327.84,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,380.3,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,28.77,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,942.8,대기,False,False,False,False,nan,True,False,True,False,4.879894000012428,False,False,False,False,nan
+20261028_1531_hallA_B,2,467.73,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,11.14,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,24.13,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,245.99,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,17.41,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,121.36,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,14.8,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,26.24,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,225.89,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,15.41,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,128.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,0.64,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,314.24,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,3.81,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,744.72,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,247.39,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,179.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,26.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,194.38,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,13.57,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,348.75,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,186.38,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,466.5,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,478.72,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,651.81,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,439.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,365.36,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,824.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,459.14,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,347.65,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,10.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,463.38,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,22.02,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,366.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,13.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,29.97,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,388.53,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,355.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,174.83,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,414.98,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,17.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,487.38,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,134.8,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,253.51,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,782.35,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,7.34,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,841.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,154.5,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,821.06,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,2.34,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,117.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,786.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,8.75,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,2.7,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,34.61,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,589.68,대기,False,False,False,True,nan,False,False,False,True,nan,False,False,False,True,nan
+20261028_1531_hallA_B,2,367.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,3.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,155.62,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,297.68,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,36.08,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,340.52,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,392.21,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,387.23,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,327.36,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,11.55,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,843.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,372.51,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,848.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,935.81,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,9.52,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,11.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,35.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,144.66,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,392.08,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,17.81,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,195.82,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,6.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,16.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,824.16,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,41.52,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,10.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,936.61,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,241.33,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,12.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,383.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,19.63,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,4.48,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,347.76,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,28.56,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,264.37,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,352.74,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,111.47,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,874.24,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,8.96,빈 장면,False,False,True,True,9.51970999999321,False,False,True,True,9.76036600000225,False,False,False,False,nan
+20261029_1655_hallA_S2,2,24.42,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,5.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,30.61,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,44.28,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,35.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,220.08,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,904.88,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,8.7,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,344.42,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,165.15,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,5.74,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,375.66,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,16.74,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,172.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,441.39,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,684.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,9.49,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,391.17,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,780.35,대기,False,False,True,True,8.895887000020593,False,False,True,True,9.42385700007435,False,False,True,True,9.167788999970071
+20261029_1025_hallA_B,2,302.48,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,5.65,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,354.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,162.43,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,45.42,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,311.41,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,385.76,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,114.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,29.17,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,21.31,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,5.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,19.78,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,579.86,대기,False,False,False,False,nan,False,False,True,False,9.455977000005078,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,140.29,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,132.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,14.77,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,173.7,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,38.42,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,36.75,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,651.55,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,36.32,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,32.9,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,6.22,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,126.16,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,660.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,179.23,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,13.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,725.27,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,10.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,191.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,25.81,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,576.83,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,16.9,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,193.55,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,719.98,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,695.12,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,15.63,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,22.07,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,303.68,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,3.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,371.92,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,346.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,343.71,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,0.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,17.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,194.22,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,33.46,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,301.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,783.12,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,163.87,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,123.41,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,27.01,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,8.96,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,45.68,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,15.82,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,13.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,169.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,15.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,452.69,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,24.45,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,13.02,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,2.4,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,154.43,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,8.78,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,217.74,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,295.6,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,1.47,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,269.52,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,294.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,296.72,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,122.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,201.09,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,4.37,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,180.32,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,189.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,158.27,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,35.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,504.21,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,47.71,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,625.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,627.86,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,451.06,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,28.03,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,374.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,186.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,116.31,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,363.97,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,370.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,39.66,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,440.43,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,305.89,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,27.23,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,0.19,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,116.23,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,16.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,8.82,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,597.55,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,748.48,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,189.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,135.97,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,3.01,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,142.93,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,599.44,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,24.96,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,824.07,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,390.8,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,30.64,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,439.79,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,41.71,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,322.32,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,457.44,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,477.79,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,31.19,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,19.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,15.97,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,295.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,13.94,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,17.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,37.15,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,386.74,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,15.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,390.51,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,43.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,5.74,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,128.33,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,334.66,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,693.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,545.2,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,36.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,494.78,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,544.98,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,21.46,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,268.13,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,25.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,751.12,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,189.57,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,155.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,34.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,337.32,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,1.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,845.07,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,25.07,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,178.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,0.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,382.02,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,458.37,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,182.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,404.54,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,22.99,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,183.52,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,313.65,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,34.53,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,190.48,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,152.21,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,873.36,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,38.37,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,820.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,22.34,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,124.21,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,328.5,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,147.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,841.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,18.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,455.2,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,42.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,30.34,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,127.01,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,37.12,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,266.19,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,348.1,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,107.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,697.07,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,475.22,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,903.97,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,161.01,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,753.15,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,7.04,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,308.96,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,341.54,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,754.93,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,4.58,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,382.37,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,34.27,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,37.66,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,382.22,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,3.82,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,263.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,40.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,517.31,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,597.73,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,24.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,306.83,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,137.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,385.49,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,3.57,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,597.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,188.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,23.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,3.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,115.74,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,754.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,456.67,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,20.22,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,15.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,222.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,0.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,255.65,대기,False,False,False,False,nan,True,False,True,False,4.574973999988288,False,False,False,False,nan
+20261029_1025_hallA_B,3,156.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,327.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,24.61,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,746.35,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,2.9,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,9.02,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,26.83,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,253.78,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,32.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,10.9,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,147.66,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,43.49,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,36.0,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,250.9,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,40.29,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,748.16,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,22.96,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,183.39,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,58.15,빈 장면,False,False,False,False,nan,False,False,False,True,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,151.91,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,628.62,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,25.51,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,20.16,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,257.41,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,14.27,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,779.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,33.38,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,662.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,176.24,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,380.33,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,466.59,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,8.43,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,14.58,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,315.65,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,359.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,19.57,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,718.74,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,135.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,7.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,5.94,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,3,152.72,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,39.09,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,186.51,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,505.44,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,623.02,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,582.6,대기,False,False,False,False,nan,False,False,True,False,6.712755999993533,False,False,False,False,nan
+20261029_1025_hallA_B,3,33.9,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,127.91,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,45.26,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,370.8,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,160.0,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,4.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,447.19,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,365.29,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,5.63,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,239.36,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,747.33,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,25.75,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,479.39,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,484.0,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,187.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,504.38,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,47.28,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,12.51,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,243.44,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,30.88,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,723.57,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,5.79,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,484.3,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,13.23,빈 장면,False,False,True,False,6.495697999984259,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,175.23,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,388.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,22.47,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,19.6,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,575.23,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,357.81,대기,False,False,False,False,nan,False,False,True,False,9.616005000018049,False,False,False,False,nan
+20261028_1531_hallA_B,2,817.3,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,390.67,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,444.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,188.37,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,430.24,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,298.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,19.78,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,166.91,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,41.82,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,134.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,843.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,812.86,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,548.08,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,505.41,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,143.19,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,1.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,515.87,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,625.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,22.32,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,17.57,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,4.8,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,39.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,296.8,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,136.03,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,467.33,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,2.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,24.83,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,747.66,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,497.57,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,127.1,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,821.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,370.81,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,25.03,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,335.53,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,311.35,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,12.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,347.06,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,3,152.88,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,941.76,대기,False,False,False,False,nan,False,False,True,False,5.919906999974046,False,False,False,False,nan
+20261029_1025_hallA_B,2,351.67,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,383.79,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,191.49,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,35.23,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,43.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,190.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,5.34,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,12.59,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,2.0,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,446.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,25.97,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,494.26,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,156.19,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,23.89,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,269.7,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,259.95,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,184.75,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,14.85,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,32.59,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,139.27,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,154.46,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,6.99,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,509.95,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,384.19,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,265.97,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,36.45,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,132.87,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,378.94,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,625.15,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,938.78,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,180.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,12.96,빈 장면,False,False,True,True,5.487599999993108,False,False,True,True,5.584489000000758,False,False,True,False,6.015494999999646
+20261029_1300_hallA_BL,3,169.6,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,171.33,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,242.9,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,5.62,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,377.97,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,3,150.45,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,429.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,5.74,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,23.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,403.87,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,309.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,193.25,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,40.35,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,153.94,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,406.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,3,150.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,7.29,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,13.41,빈 장면,True,False,True,True,4.97620000000461,False,False,True,True,5.136866000015289,False,False,True,False,5.632907000021078
+20261029_1300_hallA_BL,3,28.5,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,936.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,404.61,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,3,152.51,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,1.6,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,14.45,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,574.06,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,171.09,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,786.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,126.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,30.46,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,243.63,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,44.08,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,45.44,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,518.3,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,26.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,3.6,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,12.56,빈 장면,False,False,True,True,5.88715900000534,False,False,True,True,5.98404800001299,False,False,False,False,nan
+20261029_1025_hallA_B,3,49.31,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,241.44,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,20.32,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,216.94,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,815.9,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,8.05,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,188.56,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,5.94,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,1,120.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,137.57,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,42.59,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,13.73,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,135.86,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,433.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,455.82,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,448.61,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,33.39,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,9.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,520.14,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,775.65,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,938.11,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,44.62,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,693.3,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,368.34,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,414.31,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,36.69,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,145.43,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,195.89,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,326.56,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,161.84,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,19.2,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,904.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,696.77,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,443.17,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,43.41,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,121.79,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,300.91,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,185.14,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,370.51,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,17.74,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,12.86,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,28.31,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,26.96,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,303.25,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,2,0.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,339.22,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,144.59,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,688.27,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1655_hallA_S2,2,371.18,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,353.41,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,169.02,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,172.66,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,434.38,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,140.46,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,15.04,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,628.22,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,1.76,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,251.67,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,400.58,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,16.06,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,3,4.21,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,163.84,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,598.1,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,356.53,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1527_hallA_S2L,2,5.1,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,2,192.77,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1300_hallA_BL,3,38.72,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,498.8,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,13.25,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,2.95,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1638_hallA_S1,1,371.6,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,841.79,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261028_1531_hallA_B,2,517.07,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1025_hallA_B,2,268.21,대기,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan
+20261029_1502_hallA_S1L,2,17.3,빈 장면,False,False,False,False,nan,False,False,False,False,nan,False,False,False,False,nan

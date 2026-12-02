@@ -1,0 +1,11 @@
+시행 72, 라벨 0 18.1분
+  F0_0      M0 70/72 1.23s FA 2  M1 61/72 1.48s FA 3  M2 71/72 1.31s FA 0  M2L 70/72 1.41s FA 0   σ 0.024% drop +1.50% 최대z 121.6
+  DY0.05    M0 59/72 0.83s FA 1  M1 38/72 0.86s FA 0  M2 58/72 1.00s FA 0  M2L 52/72 1.04s FA 0   σ 0.039% drop +1.29% 최대z 65.1
+  DY0.1     M0 50/72 0.58s FA 1  M1 24/72 0.80s FA 0  M2 47/72 0.64s FA 0  M2L 42/72 0.66s FA 0   σ 0.062% drop +1.20% 최대z 42.6
+  DY0.2     M0 38/72 0.15s FA 0  M1 15/72 0.77s FA 0  M2 32/72 0.57s FA 0  M2L 34/72 0.56s FA 0   σ 0.106% drop +1.05% 최대z 24.3
+  STOP1     M0  0/72  nans FA 0  M1  0/72  nans FA 0  M2  0/72  nans FA 0  M2L  0/72  nans FA 0   σ 4.637% drop -5.42% 최대z -0.7
+  STOP2     M0  0/72  nans FA 0  M1  0/72  nans FA 0  M2  0/72  nans FA 0  M2L  0/72  nans FA 0   σ 3.467% drop -2.60% 최대z -0.1
+  STOP3     M0  0/72  nans FA 0  M1  0/72  nans FA 0  M2  0/72  nans FA 0  M2L  0/72  nans FA 0   σ 2.282% drop -0.63% 최대z 0.5
+  STOP5     M0  0/72  nans FA 0  M1  2/72 0.08s FA 0  M2  4/72 0.05s FA 0  M2L  7/72 0.10s FA 0   σ 0.543% drop +1.11% 최대z 5.4
+  STOP8     M0 63/72 0.93s FA 0  M1 57/72 1.28s FA 0  M2 62/72 1.06s FA 0  M2L 62/72 1.06s FA 0   σ 0.038% drop +1.42% 최대z 86.4
+  STOP12    M0 62/72 0.90s FA 0  M1 58/72 1.28s FA 0  M2 64/72 1.06s FA 0  M2L 64/72 1.04s FA 0   σ 0.036% drop +1.41% 최대z 84.3

@@ -1,5 +1,7 @@
-# Now You See Me — project page
+# Now You See Me
 
-Early detection of hidden pedestrians from floor brightness changes (Team 6, Machine Learning SME3006/AUS3006, Fall 2026).
+Early detection of hidden pedestrians from floor brightness changes. Team 6, Machine Learning (SME3006/AUS3006), Inha University, Fall 2026.
 
-Open the page: index.html (served with GitHub Pages).
+- Project page: https://starrbbig.github.io/now-you-see-me/
+- Code: [code/](code/)
+- Data: [data/](data/) (no videos)

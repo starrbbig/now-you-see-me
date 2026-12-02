@@ -1,0 +1,7 @@
+# 녹화 프로그램에 필요한 부품. 설치: python -m pip install -r requirements.txt
+# opencv-python-headless(화면 없는 판)가 깔려 있으면 먼저 지워야 한다: python -m pip uninstall -y opencv-python-headless
+opencv-python==5.0.0.93
+numpy==2.2.6
+pillow==11.2.1
+# 학습(m1.py·m2.py)과 M2 실시간 시연(live_detect.py 기본)에 필요. 모델 파일이 이 판으로 저장돼 판을 맞춘다
+scikit-learn==1.9.1
