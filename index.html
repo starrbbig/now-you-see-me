@@ -17,6 +17,9 @@
 <meta name="twitter:image" content="https://starrbbig.github.io/now-you-see-me/assets/demo_hallD_poster.jpg">
 <link rel="canonical" href="https://starrbbig.github.io/now-you-see-me/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4b8f'/%3E%3Cpath d='M10 6v17h16' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.5 19.5l8-8v8z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{if(sessionStorage.getItem('nysmIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
 <style>
   :root{
     --text:#1f2328; --muted:#59636e; --line:#e4e7eb; --soft:#f6f8fa; --accent:#1b4b8f; --accent-soft:#e8f0fb;
@@ -195,9 +198,144 @@
     .bib button{padding:9px 14px}
     .bib pre{padding-top:56px}
   }
+
+  /* ===== editorial redesign (overrides above) ===== */
+  :root{ --text:#1d1c1a; --muted:#67635c; --line:#e7e3da; --soft:#f3f1ec; --paper:#fbfaf7; --card:#fff;
+         --accent:#1b4b8f; --accent-soft:#e9eff8; --serif:"Source Serif 4",Georgia,serif;
+         --sans:Inter,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+         --w:1040px; --col:720px; --radius:12px }
+  html{scroll-padding-top:68px}
+  body{background:var(--paper); font-family:var(--sans); font-size:16.5px; line-height:1.72; color:var(--text)}
+  ::selection{background:#d7e3f5}
+  a{color:var(--accent); text-decoration-color:rgba(27,75,143,.35); text-decoration-thickness:1px}
+  a:hover{text-decoration-color:var(--accent)}
+  #progress{position:fixed; top:0; left:0; height:3px; width:0; background:var(--accent); z-index:30}
+
+  /* top bar: brand left, sections right */
+  nav.toc{position:sticky; top:0; margin:0; background:rgba(251,250,247,.9); border-bottom:1px solid var(--line)}
+  nav.toc .bar{max-width:var(--w); margin:0 auto; padding:0 20px; display:flex; align-items:center; gap:18px}
+  nav.toc .brand{font-family:var(--serif); font-weight:700; font-size:18px; color:var(--text); text-decoration:none;
+                 white-space:nowrap; display:flex; align-items:center; gap:9px; padding:0; border:0}
+  nav.toc .brand i{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:7px; background:var(--accent);
+                   color:#fff; font-style:normal; font-family:var(--sans); font-size:14px; font-weight:600}
+  nav.toc ul{flex:1; justify-content:flex-end; padding:0; margin:0; max-width:none}
+  nav.toc ul a{font-size:14px; padding:17px 9px 15px; color:var(--muted)}
+  nav.toc ul a.active{color:var(--text); border-bottom-color:var(--accent)}
+
+  /* hero: left aligned like a paper title page */
+  header.hero{text-align:left; padding:64px 20px 26px; max-width:var(--w)}
+  .venue{font-family:var(--mono); font-size:12.5px; letter-spacing:.06em; background:none; padding:0; color:var(--muted); margin-bottom:18px}
+  .venue::before{content:""; display:inline-block; width:28px; height:2px; background:var(--accent); vertical-align:middle; margin-right:10px}
+  h1{font-family:var(--serif); font-weight:700; font-size:clamp(40px,7vw,68px); letter-spacing:-.025em; line-height:1.02; margin-bottom:14px}
+  .subtitle{font-family:var(--serif); font-size:clamp(19px,2.6vw,25px); color:#45423d; margin:0 0 26px; max-width:780px}
+  .authors{font-size:17px; font-weight:500}
+  .authors sup{color:var(--accent)}
+  .affil{font-size:15px} .equal{font-size:13px; margin-bottom:24px}
+  .buttons{justify-content:flex-start}
+  .btn{background:var(--card); color:var(--text); border:1px solid var(--line); font-size:14.5px; padding:8px 16px;
+       box-shadow:0 1px 2px rgba(0,0,0,.04); transition:border-color .15s, transform .15s}
+  .btn:hover{background:var(--card); border-color:#cfc9bd; transform:translateY(-1px)}
+  .btn:first-child{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .btn:first-child:hover{background:#163e77}
+
+  /* teaser card + TL;DR + stats */
+  .teaser{max-width:var(--w)}
+  .tldr{font-family:var(--serif); font-size:clamp(18px,2.2vw,21px); line-height:1.6; text-align:left; max-width:820px;
+        margin:30px auto 8px; padding:18px 22px; background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px}
+  .tldr b:first-child{font-family:var(--mono); font-size:13px; letter-spacing:.08em; color:var(--accent); font-weight:500; display:block; margin-bottom:4px}
+  .stats{gap:14px; margin:30px 0 12px}
+  .stats div{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 14px 16px; text-align:left}
+  .stats b{font-family:var(--serif); font-size:clamp(28px,4vw,38px); font-weight:700; color:var(--accent)}
+  .stats span{font-size:13px}
+
+  /* section headings: mono number + serif title + short accent rule */
+  main{counter-reset:sec}
+  main > section{padding:30px 0 10px}
+  main > section > h2{counter-increment:sec; font-family:var(--serif); font-weight:700; font-size:32px; margin:48px auto 22px; padding-bottom:12px; position:relative}
+  main > section > h2::before{content:counter(sec,decimal-leading-zero); display:block; font-family:var(--mono); font-size:12.5px; font-weight:500;
+                              letter-spacing:.1em; color:var(--accent); margin-bottom:6px}
+  main > section > h2::after{content:""; position:absolute; left:0; bottom:0; width:44px; height:3px; border-radius:2px; background:var(--accent)}
+  h3{font-family:var(--serif); font-weight:700; font-size:22px}
+  main section > p, main section > ul, main section > ol{font-size:16.5px}
+
+  /* figures as cards; click to enlarge */
+  figure img, figure video{border:1px solid var(--line); border-radius:10px; background:var(--card)}
+  main figure img{cursor:zoom-in}
+  figcaption{font-size:14px; color:var(--muted)}
+  figcaption::before, .numbered figcaption::before, .group > .gcap::before{font-family:var(--mono); font-size:12px; font-weight:500;
+       letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:4px}
+  caption::before{font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+  .tile figcaption{font-family:var(--sans)}
+  .pipe img{background:var(--card)}
+  .pipe p b{font-family:var(--serif); font-size:15.5px}
+
+  /* tables, boxes, code */
+  .table-wrap{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px 6px}
+  table{font-size:14.5px}
+  thead th{background:none; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.04em; text-transform:uppercase;
+           color:var(--muted); border-bottom:1px solid var(--line)}
+  tr:hover td{background:#faf8f3}
+  tr.ours td{background:var(--accent-soft)}
+  .box{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px}
+  .box.honest{background:#fffaf1; border-left-color:var(--warn)}
+  code{background:var(--soft)}
+  .bib pre{background:var(--card); font-family:var(--mono)}
+  footer.wrap{border-top:1px solid var(--line); font-family:var(--mono); font-size:12.5px}
+
+  /* gentle reveal on scroll (off for reduced motion) */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+
+  /* lightbox */
+  #lb{position:fixed; inset:0; background:rgba(20,19,17,.88); display:none; align-items:center; justify-content:center; z-index:40; cursor:zoom-out; padding:3vw}
+  #lb.open{display:flex}
+  #lb img{max-width:100%; max-height:92vh; border-radius:8px; background:#fff}
+  #totop{position:fixed; right:18px; bottom:18px; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--card);
+         color:var(--text); font-size:18px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.08); opacity:0; pointer-events:none; transition:opacity .2s; z-index:20}
+  #totop.show{opacity:1; pointer-events:auto}
+
+  @media (max-width:820px){ nav.toc .brand span{display:none} nav.toc ul{justify-content:flex-start} }
+  @media (max-width:560px){ header.hero{padding-top:40px} .tldr{padding:14px 16px} main > section > h2{font-size:26px} }
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none} }
+
+  /* ===== intro animation ===== */
+  #intro{position:fixed; inset:0; z-index:50; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center;
+         transition:opacity .7s ease}
+  #intro.done{opacity:0; pointer-events:none}
+  #intro canvas{width:min(920px,94vw); height:auto; display:block}
+  #intro .cap{font-family:var(--mono); font-size:15px; color:var(--muted); letter-spacing:.04em; min-height:20px; margin-top:6px; text-align:center}
+  #intro .ttl{font-family:var(--serif); font-weight:700; font-size:clamp(34px,6vw,60px); letter-spacing:-.02em; margin-top:10px;
+              opacity:0; transform:translateY(8px); transition:opacity .6s, transform .6s}
+  #intro .ttl.show{opacity:1; transform:none}
+  #intro button{position:absolute; top:18px; right:22px; font-family:var(--mono); font-size:13px; color:var(--muted); background:none;
+                border:0; cursor:pointer; padding:6px 8px}
+  #intro button:hover{color:var(--text)}
+  html.no-intro #intro{display:none}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <button type="button">Skip intro</button>
+  <canvas width="920" height="330"></canvas>
+  <div class="cap"></div>
+  <div class="ttl">Now You See Me</div>
+</div>
+<div id="progress" aria-hidden="true"></div>
+<nav class="toc" aria-label="Sections">
+  <div class="bar"><a class="brand" href="#"><i>N</i><span>Now You See Me</span></a>
+  <ul>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#failures">Where it fails</a></li>
+    <li><a href="#robot">Robot</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ul></div>
+</nav>
 
 <header class="hero wrap">
   <div class="venue">Course project&nbsp;· Fall 2026</div>
@@ -228,20 +366,7 @@
   </div>
 </div>
 
-<nav class="toc" aria-label="Sections">
-  <ul>
-    <li><a href="#abstract">Abstract</a></li>
-    <li><a href="#problem">Problem</a></li>
-    <li><a href="#data">Data</a></li>
-    <li><a href="#method">Method</a></li>
-    <li><a href="#results">Results</a></li>
-    <li><a href="#failures">Where it fails</a></li>
-    <li><a href="#robot">Robot</a></li>
-    <li><a href="#limits">Limitations</a></li>
-    <li><a href="#details">Details</a></li>
-    <li><a href="#cite">Citation</a></li>
-  </ul>
-</nav>
+
 
 <main class="wrap">
 
@@ -286,6 +411,10 @@
       </ul>
     </div>
   </div>
+  <figure>
+    <img src="assets/data_conditions.jpg" width="1045" height="736" alt="Four camera frames at corner A: a walker stepping out on the gray tile floor (top) and on the light-brown board (bottom), with a lamp on the visible side." loading="lazy">
+    <figcaption><b>Four of the six corner-A conditions</b>, one frame from an approach in each session: gray tile (top) and light-brown board (bottom), with the weak lamp (left) and the strong lamp (right). Faces are blurred.</figcaption>
+  </figure>
   <p><b>Recording protocol.</b> Each corner-A session was planned the same way: 60 s of empty corridor at the start and end, a standing test (a person stood still for 3 s every 45 cm along the hidden corridor), 12–24 approaches whose path (two lines 1.2 m apart) and speed (normal or fast) were randomized and shown to the walker on screen, and a few minutes of distractors (lights switched off and on, a door opened and closed, people walking on the visible side, a person pacing on the hidden side). Between approaches the walker waited at a start point on the hidden side, far enough back that their shadow did not reach the floor grid. Each session had one walker; over the seven sessions there were four: three of us and a friend who helped (the two gray-tile sessions with a lamp). On the main recording day we switched the lights off for 10 s at the start to check how much daylight reached the floor, and we kept the raw floor values below 230 of 255 so that a shadow could never be hidden by saturation.</p>
   <div class="group">
     <div class="grid4">
@@ -428,6 +557,10 @@
     <figcaption><b>Detection on unseen recordings by situation</b> at corners A and B (locked system, 4–6 approaches each; error bars: 95% CI). It works when the visible side is clear, right after a passer-by, and when a person waits at the corner and then steps out. It becomes unreliable when people stand or walk next to the floor grid, and fails when two visible people keep moving around it.</figcaption>
   </figure>
   <figure>
+    <video src="assets/hard_scenes.webm" poster="assets/hard_scenes_poster.jpg" width="1280" height="880" autoplay muted loop playsinline preload="metadata" tabindex="0" aria-label="Six replays of the live detector side by side: three situations where the alarm fires before the person appears, and three where it fires late or not at all. Click to pause."></video>
+    <figcaption><b>One approach from each situation, replayed on the live detector screen.</b> Left (blue): works. Right (orange): breaks. The header gives the result of the approach shown and the count for that situation (the same counts as the chart above). The clips start 9 s before the person appears. The screen applies Rule B (added after seeing results); the counts are the same with the locked system. Faces are blurred.</figcaption>
+  </figure>
+  <figure>
     <img src="assets/why_breaks.png" width="1400" height="393" alt="Left: with nobody near the grid the floor is flat and the hidden person's shadow is a clean 1% dip. Right: someone walking next to the grid makes the floor swing much more and the dip is buried." loading="lazy">
     <figcaption><b>Why it breaks: floor brightness in the 5 s before a hidden person appears.</b> Left: nobody near the grid; the floor is flat and the shadow is a clean dip of about 1% (caught 6 of 6). Right: someone walking next to the grid; their own shadow makes the floor swing far more than the dip, and the hidden person's shadow is buried (caught 1 of 6).</figcaption>
   </figure>
@@ -482,6 +615,10 @@
 
 <section id="details">
   <h2>Training details<a class="anchor" href="#details">#</a></h2>
+  <figure style="max-width:760px;margin-left:auto;margin-right:auto">
+    <img src="assets/train_labels.jpg" width="1056" height="720" alt="Three frames of one approach at corner A with the floor grid: empty corridor, still empty but darkening, and the person stepping out." loading="lazy">
+    <figcaption><b>How frames are labeled</b>, one approach at corner A. Left: 6 s before the person appears, label 0. Middle: 0.5 s before, inside the last second before first sight, label 1. Right: 0.4 s after, not used (the person is visible). Faces are blurred.</figcaption>
+  </figure>
   <div class="train">
     <figure><img src="assets/train_table.png" width="1000" height="704" alt="Rows of the training table: time, darkening features and label." loading="lazy"><figcaption><b>Training table.</b> 95,411 frames from the 7 corner-A sessions, each with 12 features and a label (label 1: 3,535 frames; label 0: 91,876).</figcaption></figure>
     <figure><img src="assets/train_tree.png" width="900" height="634" alt="First two levels of one decision tree." loading="lazy"><figcaption><b>One tree</b> (top two levels). Each of the 200 trees is grown on a bootstrap sample with both classes weighted equally, tries 3 of the 12 features at each split, and keeps at least 20 frames per leaf. Box colors are scikit-learn's defaults (orange = mostly label 0, blue = mostly label 1), the reverse of the other two training figures.</figcaption></figure>
@@ -532,6 +669,8 @@
   Layout inspired by academic project pages such as <a href="https://nerfies.github.io/">Nerfies</a>. Videos are cut before any face becomes visible.
 </footer>
 
+<div id="lb" role="dialog" aria-label="Enlarged figure"><img alt=""></div>
+<button id="totop" aria-label="Back to top">↑</button>
 <script>
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // copy BibTeX (if the clipboard is blocked, select the text instead)
@@ -593,6 +732,106 @@
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener('resize', update);
     update();
+  })();
+
+  // reading progress, back-to-top, scroll reveal, click-to-enlarge figures
+  (function () {
+    var bar = document.getElementById('progress'), top = document.getElementById('totop');
+    function onScroll() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? 100 * h.scrollTop / max : 0) + '%';
+      top.classList.toggle('show', h.scrollTop > 900);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      var els = [].slice.call(document.querySelectorAll('main figure, main .group, main .table-wrap, main .box, main .pipe, main .train, .stats div'));
+      var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); ro.observe(el); } });
+    }
+    var lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+    [].forEach.call(document.querySelectorAll('main figure img'), function (im) {
+      im.addEventListener('click', function () { lbi.src = im.currentSrc || im.src; lbi.alt = im.alt; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function () { lb.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+  })();
+
+  // intro: a hidden walker's shadow reaches the floor grid before the walker turns the corner (schematic side view)
+  (function () {
+    var box = document.getElementById('intro');
+    if (!box || document.documentElement.classList.contains('no-intro')) { if (box) box.remove(); return; }
+    var cv = box.querySelector('canvas'), cap = box.querySelector('.cap'), ttl = box.querySelector('.ttl');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 920, H = 330;
+    cv.width = W * dpr; cv.height = H * dpr; var g = cv.getContext('2d'); g.scale(dpr, dpr);
+    document.body.style.overflow = 'hidden';
+    var FLOOR = 262, CORNER = 600, LX = 860, LH = 225, PH = 118;      // floor y, corner x, lamp x, lamp height, person height
+    var ROI0 = 470, ROI1 = CORNER, CAMX = 70, CAMY = FLOOR - 70;
+    var ink = '#1d1c1a', mute = '#a8a39a', acc = '#1b4b8f', red = '#c0392b';
+    var t0 = null, alarmT = null, seenT = null, ended = false;
+    function finish() {
+      if (ended) return; ended = true;
+      try { sessionStorage.setItem('nysmIntro', '1'); } catch (e) {}
+      box.classList.add('done'); document.body.style.overflow = '';
+      setTimeout(function () { box.remove(); }, 800);
+    }
+    box.querySelector('button').addEventListener('click', finish);
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { finish(); document.removeEventListener('keydown', k); } });
+    function person(x, ph) {                       // stick figure facing left, walking phase ph
+      var hip = FLOOR - 52, sh = FLOOR - 92, sw = Math.sin(ph) * 0.55;
+      g.strokeStyle = ink; g.lineWidth = 3.2; g.lineCap = 'round'; g.lineJoin = 'round';
+      g.beginPath(); g.arc(x - 2, FLOOR - 108, 10, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(x, sh); g.lineTo(x + 2, hip);
+      [sw, -sw].forEach(function (a) { g.moveTo(x + 2, hip); g.lineTo(x + 2 - Math.sin(a) * 30, hip + Math.cos(a) * 26);
+        g.lineTo(x + 2 - Math.sin(a) * 30 - 6, FLOOR); });
+      [-sw, sw].forEach(function (a) { g.moveTo(x, sh + 4); g.lineTo(x - Math.sin(a) * 18, sh + 26); g.lineTo(x - Math.sin(a) * 26 - 4, sh + 44); });
+      g.stroke();
+    }
+    function frame(ts) {
+      if (ended) return;
+      if (t0 === null) t0 = ts;
+      var t = (ts - t0) / 1000, px = 905 - 62 * Math.max(0, t - 0.3);   // walker x
+      g.clearRect(0, 0, W, H);
+      // shadow on the floor: from the feet toward the camera, head shadow at the lamp projection
+      var tip = LX + (px - LX) * LH / (LH - PH), dark = Math.max(0, Math.min(1, (ROI1 - tip) / (ROI1 - ROI0)));
+      // floor grid (region of interest)
+      for (var i = 0; i < 4; i++) { var a = ROI0 + i * (ROI1 - ROI0) / 4;
+        var cover = Math.max(0, Math.min(1, (a + (ROI1 - ROI0) / 4 - tip) / ((ROI1 - ROI0) / 4)));
+        g.fillStyle = 'rgba(27,75,143,' + (0.08 + 0.42 * cover) + ')'; g.fillRect(a + 1, FLOOR + 2, (ROI1 - ROI0) / 4 - 2, 14); }
+      g.strokeStyle = '#d4a017'; g.lineWidth = 1.5; g.strokeRect(ROI0, FLOOR + 1, ROI1 - ROI0, 16);
+      if (tip < 905) { var grd = g.createLinearGradient(tip, 0, px, 0); grd.addColorStop(0, 'rgba(29,28,26,0.18)'); grd.addColorStop(1, 'rgba(29,28,26,0.6)');
+        g.fillStyle = grd; g.beginPath(); g.moveTo(tip, FLOOR - 1); g.lineTo(px + 6, FLOOR - 1); g.lineTo(px + 6, FLOOR + 7); g.lineTo(tip, FLOOR + 7); g.fill(); }
+      // floor
+      g.strokeStyle = mute; g.lineWidth = 1.5; g.beginPath(); g.moveTo(30, FLOOR); g.lineTo(900, FLOOR); g.stroke();
+      // walker, then the wall on top (the wall hides the corridor from the camera)
+      person(px, t * 7.5);
+      g.fillStyle = '#ebe7de'; g.fillRect(CORNER, 22, 320, FLOOR - 22 + 7);
+      g.strokeStyle = '#cfc9bd'; g.lineWidth = 1; for (var y = 34; y < FLOOR; y += 14) { g.beginPath(); g.moveTo(CORNER, y); g.lineTo(920, y); g.stroke(); }
+      g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(CORNER, 22); g.lineTo(CORNER, FLOOR); g.stroke();
+      // lamp (in the hidden corridor, drawn faintly through the wall)
+      g.fillStyle = '#f2c94c'; g.beginPath(); g.arc(LX, FLOOR - LH, 7, 0, 7); g.fill();
+      g.fillStyle = mute; g.font = '14px "IBM Plex Mono", monospace'; g.textAlign = 'center';
+      g.fillText('ceiling light', LX - 4, FLOOR - LH - 14); g.fillText('wall · hidden corridor behind', CORNER + 130, 82);
+      g.fillText('floor grid', (ROI0 + ROI1) / 2, FLOOR + 32);
+      // camera and its view to the grid
+      var on = alarmT !== null && (Math.floor((t - alarmT) * 4) % 2 === 0) && !seenT;
+      g.setLineDash([4, 5]); g.strokeStyle = on ? red : '#c9c3b8'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(CAMX + 22, CAMY); g.lineTo(ROI0, FLOOR + 1); g.moveTo(CAMX + 22, CAMY); g.lineTo(ROI1, FLOOR + 1); g.stroke(); g.setLineDash([]);
+      g.fillStyle = ink; g.fillRect(CAMX - 16, CAMY - 11, 32, 22); g.beginPath(); g.moveTo(CAMX + 16, CAMY - 6); g.lineTo(CAMX + 26, CAMY - 10); g.lineTo(CAMX + 26, CAMY + 10); g.lineTo(CAMX + 16, CAMY + 6); g.fill();
+      g.strokeStyle = mute; g.beginPath(); g.moveTo(CAMX, CAMY + 11); g.lineTo(CAMX, FLOOR); g.stroke();
+      g.fillStyle = on ? red : acc; g.beginPath(); g.arc(CAMX - 6, CAMY - 18, 5, 0, 7); g.fill();
+      g.fillStyle = mute; g.fillText('camera, 1 m', CAMX, FLOOR + 32);
+      // story
+      if (alarmT === null && dark > 0.45) alarmT = t;
+      if (seenT === null && px - 14 < CORNER) seenT = t;
+      if (alarmT !== null && seenT === null) { g.fillStyle = red; g.font = '600 18px Inter, sans-serif'; g.textAlign = 'left'; g.fillText('ALARM', CAMX + 34, CAMY - 22);
+        cap.textContent = 'Its shadow reaches the floor grid first \u2192 alarm, while nobody is visible yet.'; }
+      else if (seenT !== null) { cap.textContent = 'Now you see me \u2014 but the alarm came first.'; ttl.classList.add('show'); }
+      else cap.textContent = 'Someone is walking toward the corner, out of the camera\u2019s view\u2026';
+      if (seenT !== null && t - seenT > 1.8) { finish(); return; }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   })();
 </script>
 </body>
