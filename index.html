@@ -299,26 +299,19 @@
   @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none} }
 
   /* ===== intro animation ===== */
-  #intro{position:fixed; inset:0; z-index:50; background:var(--paper); display:flex; flex-direction:column; align-items:center; justify-content:center;
-         transition:opacity .7s ease}
-  #intro.done{opacity:0; pointer-events:none}
-  #intro canvas{width:min(920px,94vw); height:auto; display:block}
-  #intro .cap{font-family:var(--mono); font-size:15px; color:var(--muted); letter-spacing:.04em; min-height:20px; margin-top:6px; text-align:center}
-  #intro .ttl{font-family:var(--serif); font-weight:700; font-size:clamp(34px,6vw,60px); letter-spacing:-.02em; margin-top:10px;
-              opacity:0; transform:translateY(8px); transition:opacity .6s, transform .6s}
-  #intro .ttl.show{opacity:1; transform:none}
-  #intro button{position:absolute; top:18px; right:22px; font-family:var(--mono); font-size:13px; color:var(--muted); background:none;
-                border:0; cursor:pointer; padding:6px 8px}
+  #intro{position:fixed; inset:0; z-index:50; background:var(--paper); transition:opacity .8s ease, transform .8s ease}
+  #intro.done{opacity:0; transform:scale(1.015); pointer-events:none}
+  #intro canvas{position:absolute; inset:0; width:100%; height:100%; display:block}
+  #intro button{position:absolute; top:18px; right:22px; z-index:1; font-family:var(--mono); font-size:13px; color:var(--muted); background:none;
+                border:0; cursor:pointer; padding:6px 8px; letter-spacing:.04em}
   #intro button:hover{color:var(--text)}
   html.no-intro #intro{display:none}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true">
+  <canvas></canvas>
   <button type="button">Skip intro</button>
-  <canvas width="920" height="330"></canvas>
-  <div class="cap"></div>
-  <div class="ttl">Now You See Me</div>
 </div>
 <div id="progress" aria-hidden="true"></div>
 <nav class="toc" aria-label="Sections">
@@ -757,81 +750,168 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
   })();
 
-  // intro: a hidden walker's shadow reaches the floor grid before the walker turns the corner (schematic side view)
+  // intro: a shadow figure dashes in leaving after-images, splits into copies, gathers, and runs across to reveal the title
   (function () {
     var box = document.getElementById('intro');
     if (!box || document.documentElement.classList.contains('no-intro')) { if (box) box.remove(); return; }
-    var cv = box.querySelector('canvas'), cap = box.querySelector('.cap'), ttl = box.querySelector('.ttl');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 920, H = 330;
-    cv.width = W * dpr; cv.height = H * dpr; var g = cv.getContext('2d'); g.scale(dpr, dpr);
+    var cv = box.querySelector('canvas'), g = cv.getContext('2d');
+    var fc = document.createElement('canvas'), fg = fc.getContext('2d');      // scratch for one figure
+    var hc = document.createElement('canvas'), hg = hc.getContext('2d');      // scratch for one cast shadow
+    var W, H, dpr, FY, S;
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      FY = Math.round(H * 0.6); S = Math.min(H * 0.25, W * 0.3) / 182;
+      fc.width = Math.ceil(300 * S * dpr); fc.height = Math.ceil(225 * S * dpr);
+      hc.width = Math.ceil(560 * S * dpr); hc.height = Math.ceil(70 * S * dpr);
+    }
+    size(); window.addEventListener('resize', size);
     document.body.style.overflow = 'hidden';
-    var FLOOR = 262, CORNER = 600, LX = 860, LH = 225, PH = 118;      // floor y, corner x, lamp x, lamp height, person height
-    var ROI0 = 470, ROI1 = CORNER, CAMX = 70, CAMY = FLOOR - 70;
-    var ink = '#1d1c1a', mute = '#a8a39a', acc = '#1b4b8f', red = '#c0392b';
-    var t0 = null, alarmT = null, seenT = null, ended = false;
+    var INK = '29,28,26', ACC = '27,75,143';
+    var TITLE = 'Now You See Me', SUB = 'Early detection of hidden pedestrians from floor brightness changes';
+    var ended = false, t0 = null, lastT = 0, ghosts = [], revealX = -1;
     function finish() {
       if (ended) return; ended = true;
       try { sessionStorage.setItem('nysmIntro', '1'); } catch (e) {}
       box.classList.add('done'); document.body.style.overflow = '';
-      setTimeout(function () { box.remove(); }, 800);
+      setTimeout(function () { box.remove(); }, 900);
     }
     box.querySelector('button').addEventListener('click', finish);
-    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { finish(); document.removeEventListener('keydown', k); } });
-    function person(x, ph) {                       // stick figure facing left, walking phase ph
-      var hip = FLOOR - 52, sh = FLOOR - 92, sw = Math.sin(ph) * 0.55;
-      g.strokeStyle = ink; g.lineWidth = 3.2; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.arc(x - 2, FLOOR - 108, 10, 0, 7); g.stroke();
-      g.beginPath(); g.moveTo(x, sh); g.lineTo(x + 2, hip);
-      [sw, -sw].forEach(function (a) { g.moveTo(x + 2, hip); g.lineTo(x + 2 - Math.sin(a) * 30, hip + Math.cos(a) * 26);
-        g.lineTo(x + 2 - Math.sin(a) * 30 - 6, FLOOR); });
-      [-sw, sw].forEach(function (a) { g.moveTo(x, sh + 4); g.lineTo(x - Math.sin(a) * 18, sh + 26); g.lineTo(x - Math.sin(a) * 26 - 4, sh + 44); });
-      g.stroke();
+    document.addEventListener('keydown', function k(e) {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); document.removeEventListener('keydown', k); }
+    });
+    function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function seg(t, a, b) { return cl((t - a) / (b - a)); }
+    function lerp(a, b, u) { return a + (b - a) * u; }
+    function outExpo(u) { return u >= 1 ? 1 : 1 - Math.pow(2, -10 * u); }
+    function inOut(u) { return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+    function outBack(u) { var c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); }
+    function rnd(n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+    // a running figure, 182 units tall, feet at (0,0), facing right; run = 0 (standing) .. 1 (sprinting)
+    function pose(ph, run) {
+      var lean = 14 * run, hip = [0, -92], neck = [lean, -146], head = [lean * 1.3 + 3, -165];
+      function leg(a) {
+        var th = Math.sin(a) * 0.8 * run, kn = 0.1 + (0.2 + Math.max(0, Math.sin(a + 1.3)) * 1.3) * run;
+        var k = [hip[0] + Math.sin(th) * 46, hip[1] + Math.cos(th) * 46];
+        var f = [k[0] + Math.sin(th - kn) * 48, k[1] + Math.cos(th - kn) * 48];
+        return [hip, k, f, [f[0] + 14, f[1] + 1]];
+      }
+      function arm(a) {
+        var up = -Math.sin(a) * 1.0 * run, el = 0.25 + 1.25 * run, sh = [neck[0] - 3, neck[1] + 9];
+        var e = [sh[0] + Math.sin(up) * 33, sh[1] + Math.cos(up) * 33];
+        return [sh, e, [e[0] + Math.sin(up + el) * 29, e[1] + Math.cos(up + el) * 29]];
+      }
+      return { hip: hip, neck: neck, head: head, L1: leg(ph), L2: leg(ph + Math.PI), A1: arm(ph), A2: arm(ph + Math.PI) };
     }
+    function paint(c, p, back, front) {
+      c.translate(0, -Math.max(p.L1[2][1], p.L2[2][1]));              // lowest foot on the floor
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      function sg2(a, b, w) { c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      function leg(L) { sg2(L[0], L[1], 21); sg2(L[1], L[2], 14.5); sg2(L[2], L[3], 9); }
+      function arm(A) { sg2(A[0], A[1], 13); sg2(A[1], A[2], 10); c.beginPath(); c.arc(A[2][0], A[2][1], 6.5, 0, 6.2832); c.fill(); }
+      function col(v) { c.fillStyle = c.strokeStyle = v; }
+      col(back); leg(p.L2); arm(p.A2);
+      col(front);
+      var n = p.neck, h = p.hip, dx = n[0] - h[0], dy = n[1] - h[1], len = Math.sqrt(dx * dx + dy * dy), ux = -dy / len, uy = dx / len;
+      c.beginPath();                                                    // torso: narrow waist, broad shoulders
+      c.moveTo(h[0] + ux * 13, h[1] + uy * 13);
+      c.quadraticCurveTo(h[0] + dx * .5 + ux * 13, h[1] + dy * .5 + uy * 13, n[0] + ux * 17, n[1] + uy * 17 + 4);
+      c.quadraticCurveTo(n[0] + ux * 4, n[1] - 5, n[0] - ux * 13, n[1] - uy * 13 + 4);
+      c.quadraticCurveTo(h[0] + dx * .5 - ux * 14, h[1] + dy * .5 - uy * 14, h[0] - ux * 13, h[1] - uy * 13);
+      c.closePath(); c.fill();
+      c.beginPath(); c.arc(h[0], h[1], 13.5, 0, 6.2832); c.fill();
+      sg2(n, [n[0] + (p.head[0] - n[0]) * .55, n[1] + (p.head[1] - n[1]) * .55], 10.5);
+      c.beginPath(); c.ellipse(p.head[0], p.head[1], 13.5, 15.5, 0.18, 0, 6.2832); c.fill();
+      leg(p.L1); arm(p.A1);
+    }
+    function fig(x, ph, run, col, a, blur) {          // draw one figure (opaque on scratch, then composited with alpha)
+      if (a <= 0.004) return;
+      fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, fc.width, fc.height);
+      fg.setTransform(dpr * S, 0, 0, dpr * S, 110 * S * dpr, 212 * S * dpr);
+      paint(fg, pose(ph, run), col === INK ? 'rgb(84,81,76)' : 'rgb(86,122,176)', 'rgb(' + col + ')');
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; if (blur) g.filter = 'blur(' + (blur * dpr).toFixed(1) + 'px)';
+      g.drawImage(fc, Math.round((x - 110 * S) * dpr), Math.round((FY - 212 * S) * dpr)); g.restore();
+    }
+    function castShadow(x, ph, run, a) {               // the figure's shadow, sheared onto the floor ahead of it
+      if (a <= 0.004) return;
+      hg.setTransform(1, 0, 0, 1, 0, 0); hg.clearRect(0, 0, hc.width, hc.height);
+      hg.setTransform(dpr * S, 0, dpr * S * -1.9, dpr * S * -0.2, 70 * S * dpr, 6 * S * dpr);
+      paint(hg, pose(ph, run), 'rgb(' + INK + ')', 'rgb(' + INK + ')');
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.filter = 'blur(' + (2.5 * dpr).toFixed(1) + 'px)';
+      g.drawImage(hc, Math.round((x - 70 * S) * dpr), Math.round((FY - 5 * S) * dpr)); g.restore();
+    }
+    function titleFont() { return '700 ' + Math.round(Math.min(W * 0.1, H * 0.15, 118)) + 'px "Source Serif 4", Georgia, serif'; }
+    function drawTitle(clipX, t) {
+      g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.beginPath(); g.rect(0, 0, clipX, H); g.clip();
+      g.font = titleFont(); g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.save(); g.setTransform(dpr, 0, dpr * -0.85, dpr * -0.2, dpr * W / 2, dpr * FY); g.globalAlpha = .08; g.filter = 'blur(' + (2 * dpr) + 'px)';
+      g.fillStyle = 'rgb(' + INK + ')'; g.fillText(TITLE, 0, -4); g.restore();
+      g.fillStyle = 'rgb(' + INK + ')'; g.fillText(TITLE, W / 2, FY - 4);
+      g.restore();
+    }
+    var X0 = [-0.14, 0.07, 0.23, 0.37, 0.5], CL = [0.16, 0.33, 0.5, 0.67, 0.84];
     function frame(ts) {
       if (ended) return;
       if (t0 === null) t0 = ts;
-      var t = (ts - t0) / 1000, px = 905 - 62 * Math.max(0, t - 0.3);   // walker x
-      g.clearRect(0, 0, W, H);
-      // shadow on the floor: from the feet toward the camera, head shadow at the lamp projection
-      var tip = LX + (px - LX) * LH / (LH - PH), dark = Math.max(0, Math.min(1, (ROI1 - tip) / (ROI1 - ROI0)));
-      // floor grid (region of interest)
-      for (var i = 0; i < 4; i++) { var a = ROI0 + i * (ROI1 - ROI0) / 4;
-        var cover = Math.max(0, Math.min(1, (a + (ROI1 - ROI0) / 4 - tip) / ((ROI1 - ROI0) / 4)));
-        g.fillStyle = 'rgba(27,75,143,' + (0.08 + 0.42 * cover) + ')'; g.fillRect(a + 1, FLOOR + 2, (ROI1 - ROI0) / 4 - 2, 14); }
-      g.strokeStyle = '#d4a017'; g.lineWidth = 1.5; g.strokeRect(ROI0, FLOOR + 1, ROI1 - ROI0, 16);
-      if (tip < 905) { var grd = g.createLinearGradient(tip, 0, px, 0); grd.addColorStop(0, 'rgba(29,28,26,0.18)'); grd.addColorStop(1, 'rgba(29,28,26,0.6)');
-        g.fillStyle = grd; g.beginPath(); g.moveTo(tip, FLOOR - 1); g.lineTo(px + 6, FLOOR - 1); g.lineTo(px + 6, FLOOR + 7); g.lineTo(tip, FLOOR + 7); g.fill(); }
-      // floor
-      g.strokeStyle = mute; g.lineWidth = 1.5; g.beginPath(); g.moveTo(30, FLOOR); g.lineTo(900, FLOOR); g.stroke();
-      // walker, then the wall on top (the wall hides the corridor from the camera)
-      person(px, t * 7.5);
-      g.fillStyle = '#ebe7de'; g.fillRect(CORNER, 22, 320, FLOOR - 22 + 7);
-      g.strokeStyle = '#cfc9bd'; g.lineWidth = 1; for (var y = 34; y < FLOOR; y += 14) { g.beginPath(); g.moveTo(CORNER, y); g.lineTo(920, y); g.stroke(); }
-      g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(CORNER, 22); g.lineTo(CORNER, FLOOR); g.stroke();
-      // lamp (in the hidden corridor, drawn faintly through the wall)
-      g.fillStyle = '#f2c94c'; g.beginPath(); g.arc(LX, FLOOR - LH, 7, 0, 7); g.fill();
-      g.fillStyle = mute; g.font = '14px "IBM Plex Mono", monospace'; g.textAlign = 'center';
-      g.fillText('ceiling light', LX - 4, FLOOR - LH - 14); g.fillText('wall · hidden corridor behind', CORNER + 130, 82);
-      g.fillText('floor grid', (ROI0 + ROI1) / 2, FLOOR + 32);
-      // camera and its view to the grid
-      var on = alarmT !== null && (Math.floor((t - alarmT) * 4) % 2 === 0) && !seenT;
-      g.setLineDash([4, 5]); g.strokeStyle = on ? red : '#c9c3b8'; g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(CAMX + 22, CAMY); g.lineTo(ROI0, FLOOR + 1); g.moveTo(CAMX + 22, CAMY); g.lineTo(ROI1, FLOOR + 1); g.stroke(); g.setLineDash([]);
-      g.fillStyle = ink; g.fillRect(CAMX - 16, CAMY - 11, 32, 22); g.beginPath(); g.moveTo(CAMX + 16, CAMY - 6); g.lineTo(CAMX + 26, CAMY - 10); g.lineTo(CAMX + 26, CAMY + 10); g.lineTo(CAMX + 16, CAMY + 6); g.fill();
-      g.strokeStyle = mute; g.beginPath(); g.moveTo(CAMX, CAMY + 11); g.lineTo(CAMX, FLOOR); g.stroke();
-      g.fillStyle = on ? red : acc; g.beginPath(); g.arc(CAMX - 6, CAMY - 18, 5, 0, 7); g.fill();
-      g.fillStyle = mute; g.fillText('camera, 1 m', CAMX, FLOOR + 32);
-      // story
-      if (alarmT === null && dark > 0.45) alarmT = t;
-      if (seenT === null && px - 14 < CORNER) seenT = t;
-      if (alarmT !== null && seenT === null) { g.fillStyle = red; g.font = '600 18px Inter, sans-serif'; g.textAlign = 'left'; g.fillText('ALARM', CAMX + 34, CAMY - 22);
-        cap.textContent = 'Its shadow reaches the floor grid first \u2192 alarm, while nobody is visible yet.'; }
-      else if (seenT !== null) { cap.textContent = 'Now you see me \u2014 but the alarm came first.'; ttl.classList.add('show'); }
-      else cap.textContent = 'Someone is walking toward the corner, out of the camera\u2019s view\u2026';
-      if (seenT !== null && t - seenT > 1.8) { finish(); return; }
+      var t = (ts - t0) / 1000; lastT = t;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var fw = inOut(seg(t, 0.05, 0.8)) * W * 0.88;                     // floor line draws out from the middle
+      g.strokeStyle = 'rgba(' + INK + ',.2)'; g.lineWidth = 1; g.beginPath(); g.moveTo(W / 2 - fw / 2, FY + .5); g.lineTo(W / 2 + fw / 2, FY + .5); g.stroke();
+      var ph = t * 15, mains = [], streak = 0, i, x;
+      if (t < 1.65) {                                                   // dash in: four bursts, pause, burst
+        var k = t < 0.3 ? 0 : Math.min(3, Math.floor((t - 0.3) / 0.34)), u = t < 0.3 ? 0 : (t - 0.3 - k * 0.34) / 0.34;
+        var mv = u > 0 && u < 0.4; x = lerp(X0[k], X0[k + 1], outExpo(cl(u / 0.4))) * W;
+        mains.push({ x: x, ph: mv ? ph : 2.2, run: mv ? 1 : 0.5, a: seg(t, 0.22, 0.36), col: INK, ghost: mv });
+        if (mv) streak = 1;
+      } else if (t < 2.55) {                                            // split into copies that flicker in and out
+        var v = outBack(seg(t, 1.65, 1.9));
+        for (i = 0; i < 5; i++) {
+          var hop = Math.floor(t * 11 + i * 3), jig = (rnd(hop * 7 + i) - .5) * 0.035;
+          x = lerp(0.5, CL[i] + (i === 2 ? 0 : jig), v) * W;
+          var vis = i === 2 ? 1 : (rnd(hop * 13 + i * 5) > 0.3 ? 0.55 : 0.12);
+          mains.push({ x: x, ph: 2.2 + i * 1.1 + (rnd(hop) - .5), run: 0.45, a: vis, col: i === 2 ? INK : ACC, ghost: i !== 2 && vis > .3 && (t * 60 | 0) % 2 === 0 });
+        }
+      } else if (t < 2.8) {                                             // gather to the left
+        var w = inOut(seg(t, 2.55, 2.8));
+        for (i = 0; i < 5; i++) mains.push({ x: lerp(CL[i], 0.08, w) * W, ph: ph, run: 0.9, a: i === 2 ? 1 : 0.5 * (1 - w * .7), col: i === 2 ? INK : ACC, ghost: true });
+        streak = 0.6;
+      } else if (t < 3.4) {                                             // final run across: the title appears behind it
+        var e = seg(t, 2.8, 3.4); x = lerp(0.08, 1.3, 0.25 * e + 0.75 * e * e) * W;
+        mains.push({ x: x, ph: ph * 1.35, run: 1, a: 1, col: INK, ghost: true }); streak = 1.2; revealX = Math.max(revealX, x - 18 * S * 6);
+      } else revealX = W + 200;
+      // after-images (behind everything)
+      mains.forEach(function (m) { if (m.ghost) ghosts.push({ x: m.x, ph: m.ph, run: m.run, col: m.col === INK ? ACC : m.col, a: m.a, born: t }); });
+      ghosts = ghosts.filter(function (q) { return t - q.born < 0.42; }).slice(-46);
+      ghosts.forEach(function (q) { var age = (t - q.born) / 0.42; fig(q.x, q.ph, q.run, q.col, q.a * 0.4 * Math.pow(1 - age, 1.6), 1 + age * 7); });
+      if (revealX > 0) drawTitle(revealX, t);
+      // speed lines behind a running figure
+      if (streak) mains.forEach(function (m) {
+        if (m.col !== INK) return; var b = Math.floor(t * 30);
+        for (var j = 0; j < 7; j++) {
+          var yy = FY - S * (18 + rnd(j * 3.1 + b) * 150), len = (50 + rnd(j * 7.7 + b) * 200) * streak, x1 = m.x - 40 * S - rnd(j + b * 2) * 30;
+          g.strokeStyle = 'rgba(' + ACC + ',' + (0.12 + 0.18 * rnd(j * 5 + b)) + ')'; g.lineWidth = 1.2;
+          g.beginPath(); g.moveTo(x1 - len, yy); g.lineTo(x1, yy); g.stroke();
+        }
+      });
+      mains.forEach(function (m) { castShadow(m.x, m.ph, m.run, 0.16 * m.a); });
+      mains.forEach(function (m) { fig(m.x, m.ph, m.run, m.col, m.a, m.col === INK ? 0 : 0.6); });
+      // subtitle types in, then a short accent rule
+      var n = Math.floor(seg(t, 3.35, 4.15) * SUB.length);
+      if (n > 0) {
+        g.font = '500 ' + Math.round(Math.max(12, Math.min(16, W / 60))) + 'px "IBM Plex Mono", ui-monospace, monospace';
+        g.textAlign = 'center'; g.fillStyle = 'rgba(103,99,92,1)'; g.fillText(SUB.slice(0, n) + (n < SUB.length ? '\u258d' : ''), W / 2, FY + H * 0.085);
+      }
+      var rw = inOut(seg(t, 4.05, 4.45)) * 56;
+      if (rw > 0) { g.fillStyle = 'rgb(' + ACC + ')'; g.fillRect(W / 2 - rw / 2, FY + H * 0.085 + 22, rw, 3); }
+      if (t > 5.1) { finish(); return; }
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    var go = function () { if (!ended) requestAnimationFrame(frame); };
+    if (document.fonts && document.fonts.load) {
+      var done = false, once = function () { if (!done) { done = true; go(); } };
+      document.fonts.load(titleFont()).then(once, once); setTimeout(once, 900);
+    } else go();
   })();
 </script>
 </body>
