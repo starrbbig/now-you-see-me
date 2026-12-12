@@ -3,251 +3,597 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Now You See Me</title>
-<meta name="description" content="Early detection of hidden pedestrians at blind corners from floor brightness changes, using one ordinary camera and the existing ceiling lights.">
-<!--
-  DRAFT (11/30). Before publishing:
-  1) team names and affiliation (all four agree)   2) teaser video (check that no face is recognisable)
-  3) Code / Data links (team decides what to release)   4) remove the yellow draft banner
-  Every number on this page comes from final/notes/발표_숫자표.md in the team repository.
--->
+<title>Now You See Me: Early Detection of Hidden Pedestrians from Floor Brightness Changes</title>
+<meta name="description" content="A fixed camera at robot height warns about a person hidden behind a corridor corner about 1.5 s before they appear, from the faint shadow they cast on the floor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Now You See Me: Early Detection of Hidden Pedestrians from Floor Brightness Changes">
+<meta property="og:description" content="One ordinary camera and the existing ceiling lights: 119/120 approaches detected at the training corner and 60/60 at three unseen corners with strong shadows, about 1.5 s before the person is visible.">
+<meta property="og:url" content="https://starrbbig.github.io/now-you-see-me/">
+<meta property="og:image" content="https://starrbbig.github.io/now-you-see-me/assets/demo_hallD_poster.jpg">
+<meta property="og:image:width" content="1360">
+<meta property="og:image:height" content="540">
+<meta property="og:image:alt" content="Live detector screen: the floor grid darkens and the alarm fires before anyone is visible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://starrbbig.github.io/now-you-see-me/assets/demo_hallD_poster.jpg">
+<link rel="canonical" href="https://starrbbig.github.io/now-you-see-me/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4b8f'/%3E%3Cpath d='M10 6v17h16' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.5 19.5l8-8v8z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E">
 <style>
-  :root { --text:#1d1d1f; --muted:#5f6368; --line:#e3e3e3; --accent:#1f3b73; --bg:#ffffff; --soft:#f6f7f9; --good:#2e7d5b; --bad:#a14a2b; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width:940px; margin:0 auto; padding:0 16px 64px; }
-  .draft { background:#fff4c2; border-bottom:1px solid #e8d68a; padding:8px 16px; font-size:14px; text-align:center; }
-  header { text-align:center; padding:48px 0 24px; }
-  h1 { font-size:clamp(28px, 5vw, 44px); line-height:1.15; margin:0 0 8px; letter-spacing:-0.5px; }
-  .subtitle { font-size:clamp(17px, 2.6vw, 22px); color:var(--muted); margin:0 0 20px; }
-  .authors { font-size:17px; margin:0 0 4px; }
-  .affil { color:var(--muted); font-size:15px; margin:0 0 20px; }
-  .links { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-  .links a { display:inline-block; padding:8px 18px; border-radius:999px; background:#222; color:#fff; text-decoration:none; font-size:15px; }
-  .links a.off { background:#bbb; pointer-events:none; }
-  figure { margin:28px 0; }
-  figure img, figure video { width:100%; height:auto; display:block; border-radius:6px; }
-  figcaption { color:var(--muted); font-size:14.5px; margin-top:8px; }
-  .punch { font-size:19px; text-align:center; max-width:760px; margin:20px auto 4px; }
-  .placeholder { border:2px dashed #c9c9c9; border-radius:8px; color:var(--muted); text-align:center; padding:48px 16px; margin:16px 0; font-size:15px; background:#fafafa; }
-  .gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:14px; margin:16px 0; }
-  .gallery .placeholder { padding:36px 12px; margin:0; }
-  .gallery p { font-size:14.5px; color:var(--muted); margin:6px 0 0; }
-  pre { background:var(--soft); padding:14px; border-radius:6px; overflow-x:auto; font-size:13.5px; }
-  h2 { font-size:26px; margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
-  h3 { font-size:19px; margin:28px 0 8px; }
-  p { margin:10px 0; }
-  .numbers { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin:20px 0; }
-  .numbers div { background:var(--soft); border-radius:8px; padding:14px; text-align:center; }
-  .numbers b { display:block; font-size:28px; color:var(--accent); line-height:1.2; }
-  .numbers span { font-size:14px; color:var(--muted); }
-  .table-wrap { overflow-x:auto; margin:14px 0; }
-  table { border-collapse:collapse; width:100%; font-size:15px; min-width:520px; }
-  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:var(--soft); font-weight:600; }
-  td.num { white-space:nowrap; }
-  .note { font-size:14.5px; color:var(--muted); }
-  ol li, ul li { margin:6px 0; }
-  .pipeline { counter-reset:step; list-style:none; padding:0; }
-  .pipeline li { counter-increment:step; position:relative; padding:8px 0 8px 40px; border-bottom:1px dashed var(--line); }
-  .pipeline li::before { content:counter(step); position:absolute; left:0; top:8px; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; text-align:center; line-height:28px; font-size:14px; }
-  .ref li { font-size:15px; }
-  footer { color:var(--muted); font-size:13px; text-align:center; margin-top:56px; }
-  a { color:var(--accent); }
+  :root{
+    --text:#1f2328; --muted:#59636e; --line:#e4e7eb; --soft:#f6f8fa; --accent:#1b4b8f; --accent-soft:#e8f0fb;
+    --good:#1f7a4d; --warn:#9a5b00; --bad:#a3342a; --radius:10px; --w:960px; --col:780px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:16px}
+  body{margin:0; color:var(--text); background:#fff; counter-reset:fig tab;
+       font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+       -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-underline-offset:2px}
+  img,video{max-width:100%; height:auto; display:block}
+  pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .wrap{max-width:var(--w); margin:0 auto; padding:0 20px}
+  h1,h2,h3,.subtitle,.tldr{text-wrap:balance}
+
+  /* hero */
+  header.hero{text-align:center; padding:44px 20px 20px}
+  .venue{display:inline-block; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+         background:var(--accent-soft); padding:4px 12px; border-radius:999px; margin-bottom:16px}
+  h1{font-size:clamp(34px,6vw,56px); line-height:1.08; margin:0 0 10px; letter-spacing:-.02em}
+  .subtitle{font-size:clamp(18px,2.6vw,24px); color:var(--muted); margin:0 auto 20px; max-width:760px; line-height:1.35}
+  .authors{font-size:18px; margin:0 0 4px}
+  .authors span{white-space:nowrap}
+  .affil{color:var(--muted); font-size:15.5px; margin:0 0 6px}
+  .equal{color:var(--muted); font-size:13.5px; margin:0 0 20px}
+  .buttons{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:999px; background:#24292f;
+       color:#fff; text-decoration:none; font-size:15px; font-weight:500; transition:background .15s}
+  .btn:hover{background:#000}
+  .btn svg{width:18px; height:18px; fill:currentColor}
+
+  /* sticky nav */
+  nav.toc{position:sticky; top:0; z-index:10; margin-top:24px; background:rgba(255,255,255,.92);
+          backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line)}
+  nav.toc ul{list-style:none; margin:0 auto; padding:0 12px; max-width:var(--w); display:flex; gap:4px; overflow-x:auto;
+             scrollbar-width:none}
+  nav.toc ul::-webkit-scrollbar{display:none}
+  nav.toc a{display:block; padding:12px 10px; font-size:14.5px; color:var(--muted); text-decoration:none; white-space:nowrap;
+            border-bottom:2px solid transparent}
+  nav.toc a:hover{color:var(--text)}
+  nav.toc a.active{color:var(--accent); border-bottom-color:var(--accent)}
+
+  /* text */
+  section{padding:8px 0 4px}
+  h2{font-size:30px; line-height:1.2; margin:56px 0 14px; letter-spacing:-.01em}
+  h2 a.anchor, h3 a.anchor{color:#c4c9cf; text-decoration:none; margin-left:8px; font-weight:400; opacity:0; transition:opacity .15s}
+  h2:hover a.anchor, h3:hover a.anchor{opacity:1}
+  h3{font-size:21px; margin:34px 0 8px}
+  p{margin:10px 0}
+  .lead{font-size:19px}
+  .muted{color:var(--muted)}
+  .small{font-size:14.5px}
+  ul.tight li, ol.tight li{margin:5px 0}
+  code{font-size:.88em; background:var(--soft); padding:1px 5px; border-radius:4px}
+
+  /* one readable text column (about 75 characters); images and videos may use the full width */
+  main section > h2, main section > h3, main section > p, main section > ul, main section > ol,
+  main section > .box, main section > .formula, main section > .table-wrap, main section > .bib,
+  #data .grid2{max-width:var(--col); margin-left:auto; margin-right:auto}
+  main figure > figcaption, main .group > .gcap, .teaser figcaption{max-width:var(--col); margin-left:auto; margin-right:auto}
+  .grid2 figcaption, .grid3 figcaption, .grid4 figcaption{max-width:none}
+
+  /* teaser + figures */
+  .teaser{margin:8px auto 0; max-width:var(--w)}
+  .teaser video{cursor:pointer}
+  figure{margin:26px 0; counter-increment:fig}
+  figure img, figure video{width:100%; height:auto; border-radius:var(--radius); border:1px solid var(--line)}
+  figure img{background:#fff}
+  figure video{background:#f2f2f2}
+  figcaption{color:var(--muted); font-size:14.5px; margin-top:9px; line-height:1.55}
+  figcaption::before{content:"Figure " counter(fig) ". "; font-weight:600; color:var(--text)}
+  figcaption b:first-child{color:var(--text)}
+  .tldr{max-width:820px; margin:22px auto 6px; font-size:19.5px; line-height:1.55; text-align:center}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:30px 0 8px}
+  .stats div{background:var(--soft); border-radius:var(--radius); padding:16px 12px; text-align:center}
+  .stats b{display:block; font-size:clamp(24px,7.4vw,30px); line-height:1.15; color:var(--accent); letter-spacing:-.01em; white-space:nowrap}
+  .stats span{display:block; font-size:13.5px; color:var(--muted); margin-top:4px; line-height:1.35}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+  .grid2 figure, .grid3 figure, .grid4 figure{margin:0; counter-increment:none}
+  .grid2 figcaption::before, .grid3 figcaption::before, .grid4 figcaption::before{content:none}
+  /* figures inside a grid that carry their own number */
+  .numbered figure{counter-increment:fig}
+  .numbered figcaption::before{content:"Figure " counter(fig) ". "; font-weight:600; color:var(--text)}
+  .rule-pair{margin:24px 0}
+  .rule-pair img{padding:8px 14px; aspect-ratio:1000/406; object-fit:contain}
+  .tile img{border-radius:8px; aspect-ratio:16/9; object-fit:cover}
+  .tile figcaption{font-size:14px; margin-top:6px}
+  .tile figcaption b{color:var(--text)}
+  .group{margin:26px 0; counter-increment:fig}
+  .group > .gcap{color:var(--muted); font-size:14.5px; margin-top:10px; line-height:1.55}
+  .group > .gcap::before{content:"Figure " counter(fig) ". "; font-weight:600; color:var(--text)}
+  .group > .gcap b:first-child{color:var(--text)}
+  .train{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:22px 0}
+  .train figure{margin:0}
+  .train figure:first-child{grid-column:1 / -1; max-width:600px; width:100%; justify-self:center}
+
+  /* pipeline strip */
+  .pipe{display:grid; grid-template-columns:repeat(3,1fr); gap:16px 26px; margin-top:6px}
+  .pipe div{position:relative}
+  .pipe img{width:100%; border-radius:8px; aspect-ratio:700/493; object-fit:cover; border:1px solid var(--line)}
+  .pipe p{font-size:14px; margin:6px 0 0; line-height:1.4}
+  .pipe p b{display:block; font-size:14.5px}
+  .pipe div:not(:nth-child(3n))::after{content:"→"; position:absolute; right:-19px; top:26%; color:#9aa3ad; font-size:18px}
+
+  /* tables */
+  .table-wrap{overflow-x:auto; margin:14px 0 6px; counter-increment:tab}
+  table{border-collapse:collapse; width:100%; font-size:15px; min-width:540px}
+  caption{caption-side:top; text-align:left; color:var(--muted); font-size:14.5px; padding:0 0 8px; line-height:1.55}
+  caption::before{content:"Table " counter(tab) ". "; font-weight:600; color:var(--text)}
+  caption b:first-child{color:var(--text)}
+  th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  thead th{font-weight:600; background:var(--soft); border-bottom:1px solid #d6dbe0}
+  td.n,th.n{text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums}
+  thead th.n{white-space:normal}
+  tr.ours td{background:#f3f7fd; font-weight:600}
+  tr.sep td{border-top:2px solid #d6dbe0}
+  .good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+
+  /* boxes */
+  .box{border:1px solid var(--line); border-left:4px solid var(--accent); background:#fbfcfe; border-radius:8px;
+       padding:12px 16px; margin:18px 0; font-size:15.5px}
+  .box.honest{border-left-color:var(--warn); background:#fffaf2}
+  .box h4{margin:0 0 6px; font-size:15.5px}
+  .box p{margin:6px 0}
+  .box ul{margin:6px 0 2px; padding-left:20px}
+  .box li{margin:6px 0}
+  .verdict{font-weight:600}
+  .verdict.ok{color:var(--good)} .verdict.part{color:var(--warn)}
+  .formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif; font-size:19px; text-align:center; margin:12px 0}
+  .formula i{font-style:italic}
+  .formula .eq{display:inline-block; white-space:nowrap; margin:0 .3em}
+  .feat td:first-child{white-space:nowrap; font-weight:600}
+
+  /* bibtex */
+  .bib{position:relative}
+  .bib pre{background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:16px; overflow-x:auto;
+           font-size:13.5px; line-height:1.5; margin:10px 0}
+  .bib button{position:absolute; top:10px; right:10px; font-family:inherit; font-size:13px; border:1px solid #d0d7de;
+              background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer}
+  .bib button:hover{background:var(--soft)}
+  ol.refs li{font-size:15px; margin:7px 0}
+  footer.wrap{color:var(--muted); font-size:13.5px; text-align:center; padding:28px 20px 48px; border-top:1px solid var(--line);
+              margin-top:64px}
+
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  @media (max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    nav.toc a{padding:12px 7px}
+    nav.toc ul{padding-right:40px;
+      -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);
+              mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    h2{font-size:25px}
+    header.hero{padding-top:32px}
+    .venue{background:none; padding:0; font-size:12px; letter-spacing:.06em}
+    .tldr{font-size:17px; text-align:left}
+    .buttons{display:grid; grid-template-columns:repeat(2,max-content); justify-content:center}
+    .grid2, .grid3, .train{grid-template-columns:1fr}
+    .pipe{grid-template-columns:1fr 1fr}
+    .pipe div::after{content:none!important}
+    table{font-size:14px}
+    th,td{padding:7px 8px}
+    td:first-child, th:first-child{min-width:9.5em}
+    caption{position:sticky; left:0; max-width:calc(100vw - 40px)}
+    .table-wrap{background:
+        linear-gradient(to left,#fff 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,
+        radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.18),transparent) right/14px 100% no-repeat scroll}
+    .bib button{padding:9px 14px}
+    .bib pre{padding-top:56px}
+  }
 </style>
 </head>
 <body>
-<div class="draft">Draft for team review (Dec 3). Team contributions and some videos are still to come.</div>
-<main>
 
-<header>
+<header class="hero wrap">
+  <div class="venue">Course project&nbsp;· Fall 2026</div>
   <h1>Now You See Me</h1>
   <p class="subtitle">Early Detection of Hidden Pedestrians from Floor Brightness Changes</p>
-  <p class="authors">KyuHo Kim · WooJoo Kim · JinSeok Seo · YoungJae Lim</p>
-  <p class="affil">Team 6 (Four Horsemen) · Machine Learning (SME3006/AUS3006) · Inha University · Fall 2026</p>
-  <div class="links">
-    <a class="off" href="#">Slides (soon)</a>
-    <a class="off" href="#">Video (soon)</a>
-    <a href="https://github.com/starrbbig/now-you-see-me/tree/main/code">Code</a>
-    <a href="https://github.com/starrbbig/now-you-see-me/tree/main/data">Data</a>
+  <p class="authors"><span>KyuHo Kim</span> · <span>WooJoo Kim</span> · <span>JinSeok Seo</span> · <span>YoungJae Lim</span></p>
+  <p class="affil">Team 6 (Four Horsemen) · Machine Learning (SME3006/AUS3006) · Inha University</p>
+  <p class="equal">Names in Korean alphabetical order. We worked on all parts together, without fixed roles.</p>
+  <div class="buttons">
+    <a class="btn" href="https://github.com/starrbbig/now-you-see-me/tree/main/code"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Code</a>
+    <a class="btn" href="https://github.com/starrbbig/now-you-see-me/tree/main/data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C7.03 2 3 3.79 3 6v12c0 2.21 4.03 4 9 4s9-1.79 9-4V6c0-2.21-4.03-4-9-4zm0 2c4.42 0 7 1.46 7 2s-2.58 2-7 2-7-1.46-7-2 2.58-2 7-2zM5 8.6C6.6 9.48 9.13 10 12 10s5.4-.52 7-1.4V12c0 .54-2.58 2-7 2s-7-1.46-7-2V8.6zm0 6C6.6 15.48 9.13 16 12 16s5.4-.52 7-1.4V18c0 .54-2.58 2-7 2s-7-1.46-7-2v-3.4z"/></svg>Data</a>
+    <a class="btn" href="#results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2v16h16v2H3V3zm4 10h3v4H7v-4zm5-6h3v10h-3V7zm5 3h3v7h-3v-7z"/></svg>Results</a>
+    <a class="btn" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z"/></svg>BibTeX</a>
   </div>
 </header>
 
-<!-- TEASER VIDEO (to add): 5–8 s real clip of a hidden person approaching, ending at the frame where the feet first appear,
-     with the alarm indicator turning on about 1.5 s earlier. No face may be visible (cut before the person turns the corner, or blur). -->
-<figure>
-  <video src="assets/teaser.webm" poster="assets/teaser_poster.jpg" autoplay muted loop playsinline></video>
-  <figcaption>Real recording at the main corner. <b>Left:</b> camera view; the red frame marks our alarm. <b>Right:</b> pixels darker than three times their normal noise. The clip ends at the first frame in which the person's foot is visible; in this example the alarm fired 1.0 s earlier (a session used in training, shown as an illustration).</figcaption>
-</figure>
-
-<p class="punch">We detect people hidden behind a corridor corner about <b>1.5 seconds before they become visible</b>, from the faint shadow they cast on the floor, using one ordinary camera and the existing ceiling lights.</p>
-
-<figure>
-  <img src="assets/teaser_frames.jpg" alt="Four camera frames of an empty corridor corner and, below them, maps showing a dark shadow growing on the floor before a person appears.">
-  <figcaption><b>Top:</b> camera frames 2.5 s, 1.5 s and 0.75 s before, and at, the first frame in which any part of the person is visible. <b>Bottom:</b> pixels that became darker than three times their normal fluctuation. The shadow reaches the visible floor before the body does.</figcaption>
-</figure>
-
-<h2 id="abstract">Abstract</h2>
-<p>Mobile robots in indoor corridors cannot see people approaching from behind a blind corner. We show that the floor just beyond the corner already carries a warning: under ordinary ceiling lights, a hidden pedestrian's shadow darkens the visible floor by 1–3% about a second before the person appears, while the frame-to-frame noise is only about 0.03%. We recorded 282 approaches at four real corridor corners (about 5.9 hours of video), built a causal pipeline that normalises the floor against a reference patch and summarises it into 12 features per frame, and trained a random forest to raise an alarm. On 120 approaches evaluated with leave-one-session-out cross-validation, the detector caught 119 and fired a median of 1.51 s before the person was visible. After locking the code, model and thresholds, we tested once on data never used for design: it detected 43 of 43 approaches at three new corners (one recorded in daytime), raised no false alarm in 90 minutes of empty corridor, and was not triggered by lights or doors. It misses hidden people, and raises false alarms, when other people move near the observed floor. We therefore scope the method to a robot that stops at an intersection and checks before moving on.</p>
-
-<div class="numbers">
-  <div><b>119 / 120</b><span>approaches detected (leave-one-session-out)</span></div>
-  <div><b>1.5 s</b><span>median warning before the person is visible</span></div>
-  <div><b>43 / 43</b><span>at three corners never seen in training</span></div>
-  <div><b>0</b><span>false alarms in 90 min of empty corridor</span></div>
+<div class="teaser wrap">
+  <figure>
+    <video src="assets/demo_hallD.mp4" poster="assets/demo_hallD_poster.jpg" width="1360" height="540" autoplay muted loop playsinline preload="metadata" tabindex="0" aria-label="Replay of the live detector at corner D, which the model had never seen: the floor grid darkens and the alarm fires before anyone is visible. Click to pause."></video>
+    <figcaption><b>A real recording at a corner the model had never seen</b> (corner D: daytime, glossy stone floor). Nobody is visible, but the hidden walker's shadow is already darkening the floor grid (cells are tinted by how much they darkened). The score on the right crosses the threshold (red line) and the alarm fires (red banner, shown for 2 s). The clip ends at the first frame in which any part of the person (a hand) is visible, <b>about 2 s after the alarm</b>. The screen also applies Rule B, an alarm rule we added after the final tests (see Method); without it, the system we locked before those tests fires at the same frame.</figcaption>
+  </figure>
+  <p class="tldr"><b>TL;DR</b> — Under ordinary ceiling lights, a person about to step around a corner casts a shadow onto the visible floor <i>before</i> their body appears. A fixed camera at robot height measures that faint darkening (about 0.7–3%), and a random forest on 12 brightness features warns about <b>1.5 s early</b>. It fails when other people move next to the floor it watches, and people walking nearby also cause false alarms.</p>
+  <div class="stats">
+    <div><b>119 / 120</b><span>approaches detected at the training corner (nested cross-validation)</span></div>
+    <div><b>60 / 60</b><span>at three unseen corners with strong shadows, tested once after locking</span></div>
+    <div><b>1.5 s</b><span>median lead time at the training corner (1.4–2.0 s at the unseen corners)</span></div>
+    <div><b>327</b><span>approaches we recorded and labeled at 4 corners on 10 days</span></div>
+  </div>
 </div>
 
-<h2 id="problem">Problem</h2>
-<p>At a blind corridor intersection, a delivery robot cannot see a person coming from the hidden side until they step around the corner. Existing fixes add equipment at every intersection (mirrors, ceiling cameras) or extra sensors on the robot (radar, microphone arrays), and planners that always assume someone is hiding are very conservative.</p>
-<p><b>Our question:</b> using only the robot's own camera and the existing ceiling lights, can a robot that has <i>stopped</i> at an intersection tell that someone is about to appear?</p>
+<nav class="toc" aria-label="Sections">
+  <ul>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#failures">Where it fails</a></li>
+    <li><a href="#robot">Robot</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#details">Details</a></li>
+    <li><a href="#cite">Citation</a></li>
+  </ul>
+</nav>
 
-<h2 id="idea">Key idea: the shadow arrives before the body</h2>
-<p>Ceiling lights on the hidden side cast a person's shadow ahead of them onto the floor around the corner. The camera watches a 4 × 4 grid on that floor. Because the change is small, we measure it relative to a reference floor patch near the camera, which cancels global lighting changes, and relative to a short moving baseline.</p>
-<figure>
-  <img src="assets/fig_darkening.png" alt="Median floor darkening over time for six lighting and floor conditions, rising in the two seconds before the person appears.">
-  <figcaption>Median darkening of the observed floor, aligned at the first frame in which the person is visible (120 approaches, six conditions). Half a second before the person appears, the floor is 0.66–1.66% darker than its recent baseline. A brighter floor or an extra lamp on the visible side makes the shadow fainter.</figcaption>
-</figure>
+<main class="wrap">
 
-<h2 id="data">Data we collected</h2>
-<p>All data were recorded by the team at real corridor corners with a fixed webcam (Logitech C920, 1280 × 720, 30 fps, manual exposure) at 1 m, the camera height of a typical delivery robot.</p>
-<div class="table-wrap"><table>
-  <tr><th>What</th><th>Amount</th><th>Used for</th></tr>
-  <tr><td>Main corner: 2 floors (dark tile, bright board) × 3 lighting levels (ceiling lights only, + weak lamp, + strong lamp)</td><td class="num">120 approaches, 7 sessions</td><td>training and cross-validation</td></tr>
-  <tr><td>Main corner, live runs at night</td><td class="num">54 approaches</td><td>real-time check</td></tr>
-  <tr><td>Empty corridor at night (two floors)</td><td class="num">90 min</td><td>false-alarm test (unseen)</td></tr>
-  <tr><td>Three new corners (B turns right, C turns left, D in daytime with a glossy stone floor)</td><td class="num">43 approaches</td><td>generalisation test (unseen)</td></tr>
-  <tr><td>Distractor scenes: lights switched, people walking on the visible side or off-screen, door, a person pacing on the hidden side</td><td class="num">25 min</td><td>false-alarm test (unseen)</td></tr>
-  <tr><td>Approaches while people were on the visible side, and staged failure cases (passer-by, shadow on the reference patch, person standing at the corner, two people walking around)</td><td class="num">50 approaches</td><td>where it works and fails (unseen)</td></tr>
-  <tr><td>Corner B with the camera 3 m and 5 m from the floor area</td><td class="num">12 approaches</td><td>distance check (unseen)</td></tr>
-  <tr><td>People passing by the corner or walking away on the hidden side (corners B and D)</td><td class="num">3 approaches + walk-away scenes</td><td>false-alarm test (unseen)</td></tr>
-  <tr><td><b>Total</b></td><td class="num"><b>282 approaches, 4 corners, 9 recording days, about 5.9 h</b></td><td></td></tr>
-</table></div>
-<p class="note">For every approach, the first frame in which any part of the person is visible was confirmed by a person: 120 frame by frame with our labelling tool, the rest by checking automatic candidates on photos and video.</p>
+<section id="abstract">
+  <h2>Abstract<a class="anchor" href="#abstract">#</a></h2>
+  <p>Delivery robots in hospital corridors cannot see a person who is about to step around a blind corner. Under ordinary ceiling lights, that person's shadow reaches the visible floor first. We ask whether a single fixed camera at robot height can turn this faint shadow into an early warning, where the idea breaks, and whether a learned model does better than the simple threshold used in prior work. We recorded <b>327 approaches at four real corridor corners</b> on 10 days (about 6.5 hours of video) and labeled the first frame in which each person became visible. A causal pipeline normalizes a 4 × 4 floor grid by a reference patch, compares it with its average over the last 5 s, and summarizes each frame into 12 features. A random forest scores every frame, and one extra rule keeps a shadow that stops moving from fading into the background. At the corner we trained on, the system detected <b>119 of 120</b> approaches in nested cross-validation with a median lead time of <b>1.51 s</b>: as many as a threshold, but about 0.4 s earlier and with fewer than half of its false alarms during distractors. With code, model and thresholds locked, the system detected <b>all 60 approaches at three unseen corners with strong shadows</b> (median 1.39–1.97 s early per corner) and raised no false alarm in 90 minutes of empty corridor at night, but 24 in 25 minutes of recordings with distractors such as people walking in view. It fails when other people move next to the floor grid or cover the reference patch, and it assumes a robot that has stopped before the corner.</p>
+</section>
 
-<h2 id="method">Method</h2>
-<ol class="pipeline">
-  <li><b>Linearise</b> pixel brightness (inverse gamma) and average it over each of the 16 floor cells and the reference patch.</li>
-  <li><b>Normalise</b> each cell by the reference patch near the camera, so that lights dimming or switching affect both and cancel out.</li>
-  <li><b>Compare with a recent baseline</b> (5 s moving average). The baseline stops updating while something is happening, is restored to its last clean value after a passer-by has left, and is kept fixed while a dark patch stays near the corner (a person standing just out of sight).</li>
-  <li><b>Summarise</b> each frame into 12 features: how much and how fast the floor darkens, for how long, where the darkening is, how it compares with the reference patch, and the current noise level.</li>
-  <li><b>Score</b> each frame with a random forest (200 trees). The input never contains the label.</li>
-  <li><b>Alarm</b> when the score stays above the threshold for 3 consecutive frames; no repeat alarm for 3 s. (Results 4 adds two more conditions, chosen after seeing results.)</li>
-</ol>
-<p>Every step uses only past and current frames, so the same code runs on recorded files and on the live camera.</p>
-<h3>How we evaluated</h3>
-<ul>
-  <li><b>Detection</b> = an alarm in the 3 s before the person's first visible frame. <b>Lead time</b> = how long before that frame the alarm fired.</li>
-  <li><b>Leave-one-session-out cross-validation</b> on the 7 main sessions: train on six, test on the seventh. Thresholds were chosen inside the training sessions (nested cross-validation) so that false alarms in quiet periods stay near 12 per hour.</li>
-  <li><b>Locked test:</b> before opening any unseen data, we committed the code, model files and thresholds with their hashes, then evaluated each unseen set once.</li>
-</ul>
+<section id="problem">
+  <h2>Problem and idea<a class="anchor" href="#problem">#</a></h2>
+  <p>At a blind corridor intersection, a delivery robot cannot see a person coming from the hidden side until they step around the corner. One answer is to install equipment at every intersection, such as warning announcements, signs or ceiling cameras. Research systems instead add sensors that look around corners, such as Doppler radar [6] or microphones [7], or plan for the worst case at every occluded corner, which slows the robot down even when nobody is there [8].</p>
+  <p class="lead"><b>Question.</b> Using only the robot's own camera and the lights that are already there, can a robot that has stopped at an intersection tell that someone is about to appear — before they appear?</p>
+  <p>Ceiling lights on the hidden side cast a walker's shadow ahead of them. The shadow crosses the corner and darkens the visible floor while the body is still out of sight. The change is small — about 1% at our training corner (corner A) — but the floor is very stable: with nobody around, it fluctuates by only about 0.03% from frame to frame.</p>
+  <figure>
+    <img src="assets/teaser_frames.jpg" width="1800" height="507" alt="Four camera frames of the corner, the last one at the moment the person first appears, and below them maps of darkened pixels showing a shadow growing on the floor." loading="lazy">
+    <figcaption><b>The shadow arrives before the body.</b> Top: camera frames 2.5 s, 1.5 s and 0.75 s before the first visible frame, and the first visible frame itself. Bottom: pixels that darkened by more than three times their normal frame-to-frame fluctuation.</figcaption>
+  </figure>
+  <div class="box">
+    <h4>Hypotheses (written down before recording, Oct 27) and what we found</h4>
+    <ul>
+      <li><b>H1.</b> Ceiling lights alone give a warning before the person is visible. <span class="verdict ok">Supported:</span> median lead time 1.51 s at corner A and 1.39–1.97 s at three unseen corners.</li>
+      <li><b>H2.</b> Fainter shadows (a stronger lamp on the visible side) lower detection and lead time, and near that limit a learned model beats a threshold. <span class="verdict part">Partly supported:</span> the strong lamp made the shadow about 2.5 times fainter (0.66% vs 1.69%). With the midterm system, the threshold's lead time generally fell as the shadow got fainter (from about 1.3 s in the session with the strongest shadow to 0.15 s under the strong lamp), and in the two faintest conditions the random forest caught more approaches and warned earlier than the threshold. With the final preprocessing, the random forest detected 119 of 120 approaches across all six conditions: it matched the threshold's detections but warned earlier (1.51 vs 1.10 s) and raised fewer false alarms during distractors (25 vs 62). The limit we actually found was other people near the floor grid, not faint shadows.</li>
+      <li><b>H3.</b> Performance holds at corners not used for training. <span class="verdict ok">Supported at three corners with strong shadows</span> (60 of 60); we did not test a new corner with faint shadows.</li>
+    </ul>
+  </div>
+  <h3>Closest prior work</h3>
+  <p><b>ShadowCam</b> [1, 2] showed that shadows at corners can reveal moving obstacles; on real corners it reported about 70% accuracy in classifying motion versus no motion [1], and it left different lighting and floors to simulation. <b>CornerCam</b> [3] recovers hidden motion from brightness changes of about 0.1% at the base of a corner. We measure, with a camera at robot height in real indoor corridors, <b>how early</b> a warning can come, <b>where it breaks</b>, and <b>whether a learned model beats a threshold</b> on the same signal. (ShadowCam's accuracy is a different metric from our per-approach detection rate, so we do not compare the two numbers directly.)</p>
+</section>
 
-<h2 id="results">Results</h2>
-<h3>1. Early warning at the main corner</h3>
-<div class="table-wrap"><table>
-  <tr><th>Method (same features)</th><th>Detected</th><th>Median lead</th><th>False alarms, quiet (38 min)</th><th>False alarms, distractors (13 min)</th></tr>
-  <tr><td>Threshold on darkening</td><td class="num">119 / 120</td><td class="num">1.10 s</td><td class="num">9</td><td class="num">62</td></tr>
-  <tr><td><b>Random forest (ours)</b></td><td class="num"><b>119 / 120</b></td><td class="num"><b>1.51 s</b></td><td class="num"><b>9</b></td><td class="num"><b>25</b></td></tr>
-</table></div>
-<p>Both methods catch almost every approach. The learned model fires earlier and is fooled far less by people and lights on the visible side. Detection is 99.2% (95% CI 95.4–100%). An earlier version of our pipeline, without the baseline restore and hold, detected 116 / 120; the difference in detection is not statistically significant (McNemar p = 0.25).</p>
+<section id="data">
+  <h2>Data we collected<a class="anchor" href="#data">#</a></h2>
+  <p>All data were recorded by the team at real corridor corners with a fixed webcam (Logitech C920, 1280 × 720, 30 fps) mounted <b>1 m</b> above the floor, about the camera height of a delivery robot. Auto exposure, white balance and focus were locked, so the camera itself did not change the image brightness. Brightness values were computed from each frame before video compression and logged per frame; all training and evaluation use these logs.</p>
+  <div class="grid2 numbered" style="align-items:center">
+    <figure><img src="assets/setup_layout.png" width="521" height="493" alt="Top-down layout of corner A: the camera 4 m from a 1.3 m square floor area just past the corner, and a hidden corridor of 5 m with a ceiling light and a walker." loading="lazy"><figcaption><b>Layout at corner A</b>, seen from above.</figcaption></figure>
+    <div>
+      <ul class="tight">
+        <li><b>Camera:</b> 1 m high, fixed, 4 m from the floor grid</li>
+        <li><b>Floor grid</b> (region of interest, ROI): 1.3 m × 1.3 m of floor just past the corner, split into 4 × 4 cells</li>
+        <li><b>Reference patch:</b> the same floor material near the camera, which the hidden person's shadow does not reach</li>
+        <li><b>Hidden corridor:</b> 5 m; ceiling lights 2.7 m high at corner A</li>
+        <li><b>Corner A, 6 conditions:</b> 2 floors (gray tile, light-brown matte board) × 3 lights (ceiling only, + weak lamp, + strong lamp). The lamp stands on the visible side to make the shadow fainter on purpose.</li>
+      </ul>
+    </div>
+  </div>
+  <p><b>Recording protocol.</b> Each corner-A session was planned the same way: 60 s of empty corridor at the start and end, a standing test (a person stood still for 3 s every 45 cm along the hidden corridor), 12–24 approaches whose path (two lines 1.2 m apart) and speed (normal or fast) were randomized and shown to the walker on screen, and a few minutes of distractors (lights switched off and on, a door opened and closed, people walking on the visible side, a person pacing on the hidden side). Between approaches the walker waited at a start point on the hidden side, far enough back that their shadow did not reach the floor grid. On the main recording day we switched the lights off for 10 s at the start and end to check how much daylight reached the floor, and we kept the raw floor values below 230 of 255 so that a shadow could never be hidden by saturation.</p>
+  <div class="group">
+    <div class="grid4">
+      <figure class="tile"><img src="assets/corner_hallA.jpg" width="900" height="506" alt="Corner A with the floor grid" loading="lazy"><figcaption><b>Corner A</b> · training</figcaption></figure>
+      <figure class="tile"><img src="assets/corner_hallB.jpg" width="900" height="506" alt="Corner B with the floor grid" loading="lazy"><figcaption><b>Corner B</b> · unseen, night, turns right</figcaption></figure>
+      <figure class="tile"><img src="assets/corner_hallC.jpg" width="900" height="506" alt="Corner C with the floor grid" loading="lazy"><figcaption><b>Corner C</b> · unseen, night, turns left</figcaption></figure>
+      <figure class="tile"><img src="assets/corner_hallD.jpg" width="900" height="506" alt="Corner D with the floor grid on a glossy stone floor" loading="lazy"><figcaption><b>Corner D</b> · unseen, day, glossy stone</figcaption></figure>
+    </div>
+    <p class="gcap"><b>The four corridor corners</b>, seen from the camera position, with the 4 × 4 floor grid drawn in yellow. Only corner A was used for training and model selection.</p>
+  </div>
+  <div class="table-wrap"><table>
+    <caption><b>Everything we recorded</b> (10 recording days between Oct 28 and Dec 4, about 6.5 h of video). Unseen = never used for training or tuning; each unseen set was evaluated once with the final system after it was locked.</caption>
+    <thead><tr><th>Recordings</th><th class="n">Amount</th><th>Used for</th></tr></thead>
+    <tr><td>Corner A, 6 lighting × floor conditions (7 sessions)</td><td class="n">120 approaches</td><td>training and nested cross-validation (with 38 min of quiet periods and 13 min of distractors)</td></tr>
+    <tr><td>Corner A, live runs at night</td><td class="n">54 approaches</td><td>checks during development (not unseen)</td></tr>
+    <tr><td>Corner A, approaches with the visible side empty or with a person standing or walking there</td><td class="n">24 approaches</td><td>where it works and fails (unseen)</td></tr>
+    <tr><td>Corner A, empty corridor at night (two floors)</td><td class="n">90 min</td><td>false alarms (unseen)</td></tr>
+    <tr><td>Corner A, distractors: lights switched off and on, a door opened and closed, people walking on or off screen, a person pacing on the hidden side</td><td class="n">25 min</td><td>false alarms (unseen)</td></tr>
+    <tr><td>Three new corners B, C, D (20 each)</td><td class="n">60 approaches</td><td>generalization (unseen)</td></tr>
+    <tr><td>Corner B, staged session: 6 normal approaches and 20 hard cases (right after a passer-by, reference patch covered, person waiting at the corner, two visible people)</td><td class="n">26 approaches</td><td>where it works and fails (unseen)</td></tr>
+    <tr><td>Corner B, camera 3 m and 5 m from the floor grid (20 each)</td><td class="n">40 approaches</td><td>where the robot should stop (unseen)</td></tr>
+    <tr><td>Corner D, session with people passing the corner</td><td class="n">3 approaches</td><td>false alarms (unseen)</td></tr>
+    <tr class="sep"><td><b>Total</b></td><td class="n"><b>327 approaches</b></td><td><b>4 corners, about 6.5 h</b></td></tr>
+  </table></div>
+  <p class="small muted">For every approach we labeled the first frame in which any part of the person is visible (including a reflection on the floor); when in doubt, we took the earlier frame. The 120 corner-A approaches were labeled frame by frame with our labeling tool. The other 207 are automatic candidates found from motion at the corner, each confirmed on photos (partly with our AI assistant); some may be a few frames late where a shoe tip appeared first. The label files record how each one was checked. For the staged session and the Dec 4 recordings, the frames were fixed before any score was computed.</p>
+</section>
 
-<h3>2. Corners never seen in training (locked system)</h3>
-<div class="table-wrap"><table>
-  <tr><th>Test</th><th>Result</th><th>95% CI</th></tr>
-  <tr><td>New corner B (turns right)</td><td class="num">11 / 11, median lead 2.05 s</td><td class="num">71.5–100%</td></tr>
-  <tr><td>New corner C (turns left)</td><td class="num">12 / 12, median lead 1.68 s</td><td class="num">73.5–100%</td></tr>
-  <tr><td>New corner D (daytime, glossy stone floor)</td><td class="num">20 / 20, median lead 1.97 s</td><td class="num">83.2–100%</td></tr>
-  <tr><td>All three new corners</td><td class="num"><b>43 / 43</b></td><td class="num">91.8–100%</td></tr>
-  <tr><td>Normal time at corner D with people passing nearby (4.9 min)</td><td class="num">13 false alarms, all with people near the floor area<br>(version without baseline restore and hold: 2)</td><td></td></tr>
-  <tr><td>Empty corridor, 90 min</td><td class="num"><b>0</b> false alarms</td><td class="num">≤ 2.0 per hour</td></tr>
-  <tr><td>Lights switched on/off, people walking off-screen, door opening</td><td class="num">0 false alarms<br>(threshold baseline: 14)</td><td></td></tr>
-</table></div>
-<p class="note">Corners B and C were recorded at night and corner D in daytime. All three had strong shadows: the floor was about 2–3% darker half a second before the person appeared, versus 0.66–1.66% at the main corner.</p>
+<section id="method">
+  <h2>Method<a class="anchor" href="#method">#</a></h2>
+  <div class="group">
+    <div class="pipe">
+      <div><img src="assets/pipe_1_camera.jpg" width="700" height="493" alt="Raw camera frame of the corner" loading="lazy"><p><b>1 · Camera</b>1 m high, fixed</p></div>
+      <div><img src="assets/pipe_2_grid.jpg" width="695" height="490" alt="Floor grid of 4 by 4 cells and the reference patch" loading="lazy"><p><b>2 · Floor grid</b>4 × 4 cells + reference patch</p></div>
+      <div><img src="assets/pipe_3_preprocess.png" width="700" height="493" alt="Floor divided by reference over time, dropping before the alarm" loading="lazy"><p><b>3 · Normalize</b>÷ reference, vs. last 5 s</p></div>
+      <div><img src="assets/pipe_4_features.png" width="700" height="493" alt="Per-cell darkening map at the alarm" loading="lazy"><p><b>4 · Per-cell darkening</b>summarized into 12 features</p></div>
+      <div><img src="assets/pipe_5_forest.png" width="700" height="493" alt="Random forest score over time crossing the threshold" loading="lazy"><p><b>5 · Random forest</b>+ Rule A</p></div>
+      <div><img src="assets/pipe_6_alarm.jpg" width="700" height="493" alt="Live detector screen showing the alarm" loading="lazy"><p><b>6 · Alarm</b>2.0 s before the person is visible</p></div>
+    </div>
+    <p class="gcap"><b>The whole pipeline on one real approach</b> at corner D (the clip at the top of the page). Every panel is computed from the recording: the floor-to-reference ratio drops below its 5-s baseline, the darkening concentrates near the corner, and the forest score crosses the threshold 2.0 s before the person is visible.</p>
+  </div>
 
-<h3>3. When it works and when it fails</h3>
-<figure>
-  <img src="assets/fig_conditions.png" alt="Bar chart of detection rates: high when the visible side is empty, low when people walk near the observed floor.">
-  <figcaption>Detection on unseen recordings by situation (locked system, 4–6 approaches each). It works when the visible side is clear, right after a passer-by, and when a person waits at the corner and then steps out. It becomes unreliable when people stand or walk next to the observed floor, and fails when two people keep moving around it.</figcaption>
-</figure>
-<p>We first searched for weak spots by adding real recorded shadows into other moments of our recordings (synthetic tests), then staged those situations for real at a new corner. Reality agreed with the synthetic tests for a passer-by and a person standing at the corner, but was worse for crowds: the synthetic test predicted 39% detection with people moving on the visible side, while the real recording gave 0 / 6. Over all 26 staged approaches, the locked system detected 16. Adding more data or larger models did not fix these cases, which is why we changed the preprocessing rather than the classifier.</p>
+  <h3>1. Signal: normalize, compare, scale</h3>
+  <p>Pixel values are first linearized (inverse gamma), so that a shadow scales the brightness by the same factor whatever the exposure or floor color. They are then averaged inside each grid cell and inside the reference patch. For each cell:</p>
+  <div class="formula"><span class="eq"><i>r</i>(<i>t</i>) = <i>Y</i><sub>ROI</sub>(<i>t</i>) / <i>Y</i><sub>REF</sub>(<i>t</i>)</span> → <span class="eq"><i>d</i>(<i>t</i>) = 1 − <i>r̃</i>(<i>t</i>) / <i>b</i>(<i>t</i>)</span> → <span class="eq"><i>z</i>(<i>t</i>) = <i>d</i>(<i>t</i>) / <i>σ</i>(<i>t</i>)</span></div>
+  <p>Here <i>Y</i><sub>ROI</sub>(<i>t</i>) is the mean linear brightness of the cell at time <i>t</i> and <i>Y</i><sub>REF</sub>(<i>t</i>) that of the reference patch.</p>
+  <ul class="tight">
+    <li><b>Normalize lighting.</b> Dividing by the reference patch cancels any brightness change that scales the floor grid and the reference by the same factor. Switching lights does not always do that, because light from the hidden corridor can still reach the grid; our distractor recordings include light switching.</li>
+    <li><b>Measure darkening.</b> <i>r̃</i> is <i>r</i> smoothed over at most 0.2 s of past frames (a shadow edge crosses the grid in about 0.25 s, so longer smoothing would blur its arrival). The baseline <i>b</i> is the average over the last 5 s, which absorbs slow changes in the scene. It stops updating while the grid average or any cell differs from it by more than 3 times its noise, for at most 10 s (Rule A below changes this limit). With the midterm threshold detector, a 10 s baseline or freezing at 2 or 5 times the noise caught far fewer approaches (69–98 vs 113 of 120), and a 3 s baseline caught 4 more but raised more distractor false alarms (70 vs 55).</li>
+    <li><b>Scale by noise.</b> <i>σ</i> is the cell's recent frame-to-frame fluctuation, so <i>z</i> expresses the darkening in multiples of the normal noise, like a z-score.</li>
+  </ul>
+  <p>Every step uses only past and current frames, so the same code runs on recorded files and on the live camera.</p>
 
-<h3>4. A stricter alarm rule (added after seeing results)</h3>
-<p>Many of the remaining false alarms came right after a person had left: someone who walked from the visible side into the hidden corridor, or who stood just out of sight and then turned away, leaves a dark patch that the locked system can take for an approach. After looking at these recordings, we added two conditions to the alarm, without changing the model, features or thresholds:</p>
-<ul>
-  <li>an alarm may fire only while the floor is still getting darker (over the last 0.5 s), and</li>
-  <li>within 6 s of the previous alarm, it may not fire again while the darkening is fading (over the last 1 s).</li>
-</ul>
-<div class="table-wrap"><table>
-  <tr><th>Recordings</th><th>Locked system</th><th>+ alarm rule</th></tr>
-  <tr><td>Main corner, 120 approaches: detected / median lead</td><td class="num">119 / 120, 1.51 s</td><td class="num">119 / 120, 1.51 s</td></tr>
-  <tr><td>Main corner: false alarms, quiet / distractors</td><td class="num">9 / 25</td><td class="num">9 / 22</td></tr>
-  <tr><td>New corners B, C, D and the 26 staged approaches: detected / median lead</td><td class="num">59 / 69, 1.94 s</td><td class="num">59 / 69, 1.84 s</td></tr>
-  <tr><td>Same recordings: false alarms</td><td class="num">20</td><td class="num">16</td></tr>
-  <tr><td>Person walks from the visible side into the hidden corridor: false alarms</td><td class="num">2</td><td class="num">0</td></tr>
-  <tr><td>Person stands out of sight, then walks away (6 times): warned while standing / false alarms after turning away</td><td class="num">6 / 6, 4</td><td class="num">6 / 6, 2</td></tr>
-  <tr><td>Person waits at the corner, then steps out (4 times): detected / median lead</td><td class="num">4 / 4, 1.09 s</td><td class="num">4 / 4, 0.67 s</td></tr>
-</table></div>
-<p>The rule lost no detections and removed 4 of the 20 false alarms on the new-corner recordings (3 of 25 with distractors at the main corner). Its cost is a later warning for a person who waits at the corner, whose shadow barely changes. Because the rule was chosen after seeing these recordings, these numbers are re-counts on data we had already looked at: they show that the rule costs no detections there, not that it will reduce false alarms on new data. All results on unseen data above (43 / 43, 16 / 26) are from the locked system. Code: <code>code/final/v2/rule_seen.py</code>.</p>
+  <h3>2. Twelve features</h3>
+  <div class="table-wrap"><table class="feat">
+    <caption><b>Twelve features per frame.</b> The model never sees pixels or the 16 cell values directly. Eight features describe the current frame; the peak and the time above a limit use the last second, and the two rise speeds use the last 0.3 s. Names in parentheses are the labels used in the training figures.</caption>
+    <thead><tr><th>Group</th><th>Features</th><th>What they capture</th></tr></thead>
+    <tr><td>Darkness (2)</td><td>average darkening (dark mean), darkest cell (dark max)</td><td>how strong the shadow is</td></tr>
+    <tr><td>Timing (4)</td><td>peak of the average and time above a limit (last 1 s); rise speed of the average and of the darkest cell (last 0.3 s)</td><td>how fast the shadow grows and whether it stays</td></tr>
+    <tr><td>Shape (4)</td><td>number of dark cells (dark cells), center column (where · side) and row, spread over cells (spread)</td><td>where on the grid it is and how compact</td></tr>
+    <tr><td>Stability (2)</td><td>reference-patch change, time the baseline has been paused</td><td>whether the measurement itself can be trusted</td></tr>
+  </table></div>
 
-<h3>5. Examples</h3>
-<!-- VIDEOS (to add): each clip must end before a face is recognisable, or be blurred. Show the camera view and the alarm state side by side. -->
-<div class="gallery">
-  <div><video src="assets/clip_approach_bl.webm" poster="assets/clip_approach_bl_poster.jpg" controls muted playsinline style="width:100%;border-radius:6px"></video><p>Main corner, bright floor: the alarm fires 2.3 s before the person's foot appears (clip ends there; a training session, shown as an illustration).</p></div>
-  <div><div class="placeholder">Video: new corner B (never seen in training)</div><p>Same locked system, different corner and floor.</p></div>
-  <div><video src="assets/clip_lights.webm" poster="assets/clip_lights_poster.jpg" controls muted playsinline style="width:100%;border-radius:6px"></video><p>All ceiling lights switched off for about 11 s and back on, nobody in the scene: no alarm, because the reference patch changes together with the floor.</p></div>
-</div>
+  <h3>3. Model: random forest + Rule A (Rule B added after seeing results)</h3>
+  <p>A random forest [5] with 200 trees turns the 12 features into a score per frame. The forest averages its trees' class probabilities into a probability <i>p</i>, and we use the log-odds log(<i>p</i> / (1 − <i>p</i>)) as the score; the locked threshold −0.7 corresponds to <i>p</i> ≈ 0.33. An alarm fires when the score stays above the threshold for 3 consecutive frames (0.1 s), with no repeat alarm for 3 s.</p>
+  <p><b>Why a random forest.</b> After the midterm presentation (Nov 1), we compared four classifiers on the features of our midterm system, each with its threshold chosen by the same rule (before the evaluation-bug fix described below). Of 120 approaches, plain logistic regression detected 85, logistic regression with pairwise feature products 111, kernel logistic regression 115 and the random forest 115. The jump from 85 to 111 suggests that the features matter in combination rather than one by one, which trees handle directly. Label-1 frames are rare (about 1 for every 26 label-0 frames), so each tree weights both classes equally. The result was not sensitive to the forest's settings: at the midterm, another random seed or a minimum leaf size of 50 instead of 20 gave 115 and 114 of 120. We kept to classical models: with 120 approaches from one corner, we judged that a deep network would be hard to train and to justify.</p>
+  <div class="grid2 rule-pair numbered">
+    <figure><img src="assets/rule_a.png" width="1000" height="380" alt="Rule A drawn as before and now: before, a still shadow fades into the baseline and the alarm stops; now the baseline is held and the alarm stays on." loading="lazy"><figcaption><b>Rule A — keep a still shadow</b> (a selective background update). Before, the shadow of a person who stopped at the corner faded into the baseline after about 10 s and the alarm went quiet, the "sleeping person" problem of background models [4]. Now the baseline stays frozen for up to 60 s while the change looks like a hidden person's shadow (the reference patch is steady, the grid is darker on average, toward the corner side, and no cell changed by more than 10%), and after a large brief change such as a passer-by it is restored to its last clean value.</figcaption></figure>
+    <figure><img src="assets/rule_b.png" width="1000" height="406" alt="Rule B drawn as coming and leaving: a person coming makes the floor darker and the alarm rings; a person leaving makes it lighter and no new alarm starts." loading="lazy"><figcaption><b>Rule B — ring only while it gets darker</b> (added after the locked tests). An alarm may start only while the floor is still getting darker (over the last 0.5 s), and within 6 s of an alarm it may not ring again while the darkening fades (over the last 1 s). It targets false alarms right after a person turns and walks away.</figcaption></figure>
+  </div>
+  <p><b>What Rule A changes.</b> In the standing test at corner A (a person standing still at 62 spots along the hidden corridor), the alarm rang at 50 spots with Rule A and at 20 without it; these are development data, not unseen data. On unseen data, all 4 people who waited at the corner and then stepped out were caught (3 of 4 without Rule A). Rule A also adds one alarm condition: while the baseline is frozen, very strong darkening (<i>z</i> &gt; 120) raises the alarm by itself. At this setting it rarely matters: it raised the alarm at one more standing spot (49 → 50).</p>
+  <div class="box honest"><h4>Rule B was decided after seeing results</h4><p>Rule A is part of the system we locked before the final unseen tests. Rule B was added afterwards (Dec 3), after we had looked at false alarms right after people left, so we report it separately. We chose it among five variants compared on recordings we had already seen, so its numbers are optimistic. On those recordings Rule B changed no detection. False alarms in the 13 minutes of distractor periods inside the corner-A training recordings fell from 25 to 22. In the live recordings at corners B–D made before Dec 3 (69 approaches), false alarms fell from 20 to 16, and 59 of the 69 approaches were detected either way. False alarms right after a person walked from the visible side into the hidden corridor fell from 2 to 0, and those right after a waiting person turned away fell from 4 to 2 (the alarm still rang for all 6 while they waited): fewer, but not none. The cost is a later warning in some cases: for people who waited at the corner and then stepped out, the median lead time fell from 1.09 s to 0.67 s (still 4 of 4 detected).</p></div>
 
-<h3>6. Failure cases</h3>
-<div class="gallery">
-  <div><div class="placeholder">Video: two people walking near the floor area</div><p>The hidden person is missed (0 / 6): visible people dominate the floor signal.</p></div>
-  <div><div class="placeholder">Video: shadow on the reference patch</div><p>A person standing next to the reference patch darkens it by 13.5%; 2 of 4 approaches detected.</p></div>
-</div>
+  <h3>4. Training and evaluation</h3>
+  <ul class="tight">
+    <li><b>Labels.</b> 1 = the last second before the person is first visible. This window only defines the training examples, not the alarm time; we kept the 1 s from our plan, and at the midterm, windows of 0.5–2 s changed logistic regression's detections by at most 5 of 120. 0 = empty corridor, the walker waiting at the start point, and distractor periods. The rest of each approach, the time the person is in view or walking back, and the standing test are not used for training.</li>
+    <li><b>Detection</b> = an alarm in the 3 s before the first visible frame (fixed in our plan before recording). <b>Lead time</b> = how long before that frame it fired. Alarms during empty, waiting and distractor periods count as false alarms. Alarms are not counted during the standing test, during the planned lamp switching, in the 10 s after a person appears (while they are in view or walking back), or, in empty and waiting periods, while another person is visible; the code has the full rules.</li>
+    <li><b>Nested cross-validation</b> on the 7 corner-A sessions: train on 6, test on the held-out one, and repeat 7 times. In 5 of the 7 folds, the held-out session's lighting and floor condition does not appear in training. The alarm threshold is chosen inside the training sessions only (each of the 6 is scored by a forest trained on the other 5, and the threshold is set on these out-of-fold scores), as the lowest score giving at most 12 false alarms per hour in quiet (empty and waiting) periods; with only 38 min of quiet time, a target of 6 per hour would be set by just 3–4 alarms.</li>
+    <li><b>Results on development data are optimistic.</b> We chose the final preprocessing after comparing many variants (about 50) on these same recordings, so the cross-validated numbers are optimistic; the unseen data are the real test.</li>
+    <li><b>Leakage check.</b> At the midterm we moved label 1 to a random second of waiting (same number of frames) and repeated the evaluation: the forest then caught only 2 of 120 approaches, so its detections come from the shadow, not from leaked labels.</li>
+    <li><b>Locked test.</b> Before evaluating the final system on any unseen data, we committed its code, model files and thresholds with their file hashes (Nov 27). Each unseen set was then evaluated once, without tuning. The empty-corridor recordings, the first corner-B session and the distractor recordings had been evaluated earlier with the midterm system.</li>
+  </ul>
+</section>
 
-<h2 id="robot">Using it on a robot</h2>
-<p>These numbers come from replaying our recordings with the earlier pipeline (simulation, not a test on a robot):</p>
-<ul>
-  <li>The detector needs about <b>5 s</b> of watching after the robot stops: switched on at least 5 s before the person appears, it caught 119 / 120 approaches.</li>
-  <li>Stopping ±10 cm to the side of the planned position made little difference (71 / 72).</li>
-  <li>A moving camera breaks the method: a 1-pixel shift changes the floor brightness by about as much as the alarm threshold, and drifting at 0.9 cm/s left only 3 / 72 approaches detected.</li>
-</ul>
-<p>So the intended use is <b>stop, watch for a few seconds, then go</b>. An alarm means "do not start yet"; no alarm is not a guarantee that the corner is clear.</p>
+<section id="results">
+  <h2>Results<a class="anchor" href="#results">#</a></h2>
 
-<h2 id="limits">Limitations</h2>
-<ul>
-  <li>Of the three unseen corners, two were recorded at night and one in daytime, all with strong shadows and one or two walkers; we did not test new corners with faint shadows.</li>
-  <li>Each failure situation has only 4–6 approaches, so the confidence intervals are wide.</li>
-  <li>People moving near the observed floor, or a shadow on the reference patch, defeat the method, and people nearby cause false alarms (13 in 4.9 min of normal time at corner D; 10 with the alarm rule in Results 4, counted after seeing the data).</li>
-  <li>One camera model, one camera height (1 m), fluorescent ceiling lights mounted about 2.7 m high at the main corner. Higher ceilings give shorter shadows and less warning.</li>
-  <li>Not tested on a robot.</li>
-  <li>Before locking, we found and fixed a bug in our own evaluation (aborted trials were counted as false alarms). This change was made after seeing results and is reported as such.</li>
-</ul>
+  <h3>The shadow comes first, in every condition</h3>
+  <figure>
+    <img src="assets/fig_darkening.png" width="1600" height="919" alt="Median floor darkening over time for six lighting and floor conditions, rising in the two seconds before the person appears." loading="lazy">
+    <figcaption><b>Darkening starts more than a second before the person appears.</b> Median darkening of the floor grid at corner A in the six conditions, aligned at the first visible frame (120 approaches). An extra lamp on the visible side made the shadow fainter, and so did the brighter floor except under the strong lamp (about 0.7–1.7% half a second before). The two floors were recorded by different walkers, at different times of day and with different exposure settings, so the floor effect is not isolated.</figcaption>
+  </figure>
 
-<h2 id="team">Team</h2>
-<div class="table-wrap"><table>
-  <tr><th>Name</th><th>Contribution</th></tr>
-  <tr><td>KyuHo Kim</td><td>[to be filled in by the team]</td></tr>
-  <tr><td>WooJoo Kim</td><td>[to be filled in by the team]</td></tr>
-  <tr><td>JinSeok Seo</td><td>[to be filled in by the team]</td></tr>
-  <tr><td>YoungJae Lim</td><td>[to be filled in by the team]</td></tr>
-</table></div>
-<p class="note">AI assistance: we used Claude (Anthropic) as a coding and analysis assistant. It wrote most of the analysis scripts and ran the evaluations. The team designed the experiments, recorded and labelled all data, and checked and decided every result reported here. [Team to confirm wording.]</p>
+  <h3>Learned model versus threshold</h3>
+  <p>On the development data, the random forest detects as many approaches as a threshold but warns earlier and raises fewer false alarms during distractors.</p>
+  <div class="table-wrap"><table>
+    <caption><b>Corner A, 120 approaches, nested cross-validation.</b> All rows use the final preprocessing, including Rule A's baseline hold. The threshold row uses only the average darkening <i>z</i>; the models use all 12 features. "+ Rule A alarm" adds the alarm condition used while the baseline is frozen. Every row's threshold was chosen by the same rule inside the training sessions. Quiet = 38 min of empty and waiting periods; distractors = 13 min.</caption>
+    <thead><tr><th>Method</th><th class="n">Detected</th><th class="n">Median lead time</th><th class="n">False alarms, quiet</th><th class="n">False alarms, distractors</th></tr></thead>
+    <tr><td>Threshold on average darkening <i>z</i> (as in prior work)</td><td class="n">119 / 120</td><td class="n">1.10 s</td><td class="n">9</td><td class="n">62</td></tr>
+    <tr><td>Kernel logistic regression (RBF)</td><td class="n">117 / 120</td><td class="n">1.44 s</td><td class="n">6</td><td class="n">20</td></tr>
+    <tr><td>Random forest</td><td class="n">119 / 120</td><td class="n">1.54 s</td><td class="n">8</td><td class="n">24</td></tr>
+    <tr class="ours sep"><td>Random forest + Rule A alarm (locked system)</td><td class="n">119 / 120</td><td class="n">1.51 s</td><td class="n">9</td><td class="n">25</td></tr>
+    <tr class="ours"><td>+ Rule B (added after the locked tests)</td><td class="n">119 / 120</td><td class="n">1.51 s</td><td class="n">9</td><td class="n">22</td></tr>
+  </table></div>
+  <p>All three methods catch almost every approach. The random forest matches the threshold's detections but fires about 0.4 s earlier and with fewer than half of its false alarms during distractors. Kernel logistic regression performed at a similar level (117 of 120, with slightly fewer false alarms); we kept the random forest chosen at the midterm. On unseen data neither was clearly better: kernel logistic regression raised fewer false alarms at corner D (5 vs 13) and about as many on the distractor recordings (26 vs 24), but caught fewer staged corner-B approaches (13 vs 16 of 26). Detection is 99.2% (95% CI 95.4–100%). With the midterm preprocessing (no Rule A), the same evaluation detected 116 of 120; the difference is not significant (McNemar, 3 vs 0 discordant approaches, p = 0.25), so at this corner we claim only that detection did not drop, not that it improved.</p>
+  <p><b>The same comparison on unseen data.</b> Both detectors use thresholds fixed at corner A. With the same preprocessing, the threshold detector raised 53 false alarms on the 25-minute distractor recordings (locked system: 24) and caught 1 of 12 approaches with a person standing or walking next to the floor grid (locked system: 5 of 12). Switching lights, walking off screen and opening a door caused 15 false alarms for the threshold (8 of them from switching the lights) and none for the random forest (the midterm random forest also had none). One result went the other way: in the staged corner-B session, the midterm threshold detector caught 20 of 26 approaches (locked system: 16), at the cost of 9 false alarms during the session's distractors (locked system: 1).</p>
 
-<h2 id="refs">References</h2>
-<ol class="ref">
-  <li>F. Naser et al., "ShadowCam: Real-Time Detection of Moving Obstacles Behind A Corner For Autonomous Vehicles," ITSC 2018.</li>
-  <li>F. Naser et al., "Infrastructure-free NLoS Obstacle Detection for Autonomous Cars," IROS 2019.</li>
-  <li>K. L. Bouman et al., "Turning Corners into Cameras: Principles and Methods," ICCV 2017.</li>
-  <li>K. Toyama, J. Krumm, B. Brumitt, B. Meyers, "Wallflower: Principles and Practice of Background Maintenance," ICCV 1999.</li>
-</ol>
+  <h3>New corners with strong shadows</h3>
+  <p>At three corners that were never used for training or tuning, the locked system caught every approach.</p>
+  <div class="table-wrap"><table>
+    <caption><b>Locked system at unseen corners</b>, each evaluated once; corner A (cross-validated) for reference. 95% intervals are Clopper–Pearson.</caption>
+    <thead><tr><th>Corner</th><th>Conditions</th><th class="n">Detected</th><th class="n">95% CI</th><th class="n">Median lead time</th></tr></thead>
+    <tr><td>A (training)</td><td>day, 6 lighting × floor conditions</td><td class="n">119 / 120</td><td class="n">95.4–100%</td><td class="n">1.51 s</td></tr>
+    <tr class="sep"><td>B (unseen)</td><td>night, turns right</td><td class="n">20 / 20</td><td class="n">83.2–100%</td><td class="n">1.39 s</td></tr>
+    <tr><td>C (unseen)</td><td>night, turns left</td><td class="n">20 / 20</td><td class="n">83.2–100%</td><td class="n">1.62 s</td></tr>
+    <tr><td>D (unseen)</td><td>day, glossy stone floor</td><td class="n">20 / 20</td><td class="n">83.2–100%</td><td class="n">1.97 s</td></tr>
+    <tr class="ours"><td>All unseen corners</td><td></td><td class="n">60 / 60</td><td class="n">94.0–100%</td><td class="n">1.39–1.97 s</td></tr>
+  </table></div>
+  <ul class="tight">
+    <li><b>Empty corridor at night, 90 min:</b> 0 false alarms (at most 2.0 per hour, one-sided 95%). Every method had 0 here, so this test does not separate them, and daytime rates may be higher.</li>
+    <li><b>Shadow strength:</b> half a second before the person appeared, the floor was 1.95% (B) and 2.89–3.17% (D) darker, compared with 0.66–1.69% across the six conditions at corner A; we did not measure this at corner C. These tests therefore did not include faint shadows.</li>
+  </ul>
 
-<h2 id="cite">Citation</h2>
-<pre>@misc{team6_2026_nowyouseeme,
-  title  = {Now You See Me: Early Detection of Hidden Pedestrians from Floor Brightness Changes},
+  <h3>Midterm versus final system</h3>
+  <div class="table-wrap"><table>
+    <caption><b>The same unseen recordings with three versions.</b> Midterm = the system we presented on Nov 1. Midterm + bug fix = the same system retrained after we fixed a bug in our evaluation code (alarms for walkers in canceled approaches had been counted as false alarms and used as label 0 in training); we added this column after seeing the final results (post-hoc). Final = the locked system.</caption>
+    <thead><tr><th></th><th class="n">Midterm</th><th class="n">Midterm + bug fix</th><th class="n">Final (locked)</th></tr></thead>
+    <tr><td>Staged corner-B approaches detected (of 26)</td><td class="n">8</td><td class="n">15</td><td class="n">16</td></tr>
+    <tr><td>Median lead time in those approaches</td><td class="n">0.80 s</td><td class="n">0.70 s</td><td class="n good">1.27 s</td></tr>
+    <tr><td>Approaches at unseen corners detected (of 60)</td><td class="n">57</td><td class="n">59</td><td class="n">60</td></tr>
+    <tr><td>False alarms during distractors (25 min)</td><td class="n">3</td><td class="n">13</td><td class="n bad">24</td></tr>
+    <tr><td>False alarms at corner D, normal recording (4.9 min)</td><td class="n">1</td><td class="n">2</td><td class="n bad">13</td></tr>
+  </table></div>
+  <p>Most of the gain on the staged approaches came from fixing a bug in our own evaluation, not from the new preprocessing: the midterm system with the fix already detects 15 of 26. The new preprocessing mainly made the warning earlier (0.70 → 1.27 s) and caught people who waited at the corner (4 of 4 vs 3 of 4). False alarms rose in two steps. The fix lowered the alarm threshold and made the detector more sensitive (3 → 13), and the new preprocessing added 11 more (13 → 24). Of the final 24, 17 came while people walked in view; the other 7 followed an event in the hidden-side pacing recording that we could not classify, so we cannot tell whether they were true or false alarms (this split was also made after seeing results). At corner D, all 13 false alarms came with people nearby: 8 while our walker was going back (10–23 s after appearing) and 5 around passers-by; none came while nobody was around.</p>
+</section>
+
+<section id="failures">
+  <h2>Where it works and where it fails<a class="anchor" href="#failures">#</a></h2>
+  <figure>
+    <img src="assets/fig_conditions.png" width="1720" height="960" alt="Bar chart of detection rates by situation: high when the visible side is empty, low when people walk near the floor grid." loading="lazy">
+    <figcaption><b>Detection on unseen recordings by situation</b> at corners A and B (locked system, 4–6 approaches each; error bars: 95% CI). It works when the visible side is clear, right after a passer-by, and when a person waits at the corner and then steps out. It becomes unreliable when people stand or walk next to the floor grid, and fails when two visible people keep moving around it.</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/why_breaks.png" width="1400" height="393" alt="Left: with nobody near the grid the floor is flat and the hidden person's shadow is a clean 1% dip. Right: someone walking next to the grid makes the floor swing much more and the dip is buried." loading="lazy">
+    <figcaption><b>Why it breaks: floor brightness in the 5 s before a hidden person appears.</b> Left: nobody near the grid; the floor is flat and the shadow is a clean dip of about 1% (caught 6 of 6). Right: someone walking next to the grid; their own shadow makes the floor swing far more than the dip, and the hidden person's shadow is buried (caught 1 of 6).</figcaption>
+  </figure>
+  <p>The method assumes that only the hidden person's shadow changes the floor grid and that nothing changes the reference patch. When a visible person covers the reference patch (it darkened by 13.5% in our recording), the lighting correction itself goes wrong, and only 2 of 4 approaches were caught. After locking the system, we also retrained the model after adding the corner-A distractor recordings and the approaches with a person next to the grid to the training data. This did not fix it (none of those recordings covered the reference patch): the retrained version also caught 16 of 26 staged approaches, including 2 of 4 with the reference covered, and raised one more false alarm (2 vs 1). It did not meet the acceptance criterion we had fixed in advance (at least 2 more detections in the staged session, no more false alarms, and no more than 1 fewer detection in cross-validation), so we kept the locked system.</p>
+  <h3>An "unsure" state (not tested on failures)</h3>
+  <p>Because these failures come from a disturbed input, the detector also reports a third state besides <i>safe</i> and <i>alarm</i>: <b>unsure</b>, when the floor noise rises above twice its usual (25th-percentile) level over the last two minutes. A robot could stop and wait in this state, but we have not tested this. At the training corner, the single missed approach happened to fall in an unsure period; one case cannot show whether the state flags failures. It says unsure during 20.5% of quiet time and 55.6% of distractor time, and we have not checked, with a rule fixed in advance, whether it turns on in the failure cases above.</p>
+</section>
+
+<section id="robot">
+  <h2>Using it on a robot<a class="anchor" href="#robot">#</a></h2>
+  <p>We did not test on a robot. We replayed our corner-A recordings to study three questions a robot would face. These simulations used the midterm system, and the first one used a model trained on the same recordings, so its numbers are optimistic; only the trends matter.</p>
+  <ul class="tight">
+    <li><b>The detector needs a few seconds after it is switched on.</b> Switched on 5 s before the person appears, it caught 119 of 120 approaches; 4 s before, 115; 3 s before, 52. It needs about 2 s to build a baseline before its first score. A person who appears within the first few seconds after the robot stops can therefore be missed.</li>
+    <li><b>The exact stopping point matters little.</b> Shifting the floor grid as if the robot had stopped 10 cm to either side gave 71 of 72 detections (3 sessions with video; models trained without the tested session).</li>
+    <li><b>The camera must not move.</b> A shift of one pixel changes the grid brightness by up to about 0.5%, the same size as the threshold detector's alarm level (0.39–0.78%). Drifting the grid at 0.9 cm/s during approaches left 3 of 72 detected. (We simulated the motion by moving the grid on the image, a first-order approximation.)</li>
+  </ul>
+  <h3>Where should the robot stop?</h3>
+  <div class="group">
+    <div class="grid3">
+      <figure class="tile"><img src="assets/dist_5m.jpg" width="856" height="480" alt="Camera 5 m from the floor grid" loading="lazy"><figcaption><b>5 m</b> · 20 / 20 · 0.74 s early</figcaption></figure>
+      <figure class="tile"><img src="assets/dist_4m.jpg" width="856" height="480" alt="Camera 4 m from the floor grid" loading="lazy"><figcaption><b>4 m</b> · 20 / 20 · 1.39 s early</figcaption></figure>
+      <figure class="tile"><img src="assets/dist_3m.jpg" width="856" height="480" alt="Camera 3 m from the floor grid" loading="lazy"><figcaption><b>3 m</b> · 19 / 20 · 1.28 s early</figcaption></figure>
+    </div>
+    <p class="gcap"><b>Corner B with the camera 3, 4 and 5 m from the floor grid</b>, as if the robot stopped at different points (locked system, unseen data). The 3 m and 5 m grids were drawn on the same taped square; the 4 m grid was not re-taped and was recorded on other days, so compare 3 m with 5 m: at 5 m the shadow was fainter (about 0.99% vs 1.43%, first 6 approaches each) and the lead time shorter (0.74 s vs 1.28 s), but it still caught 20 of 20.</p>
+  </div>
+  <p>So the intended use is: <b>stop, let the detector run for a few seconds, then decide</b>. An alarm means "do not start yet"; the absence of an alarm does not guarantee that the corner is clear. Like ShadowCam on an autonomous wheelchair [1], it is meant as an extra safety layer on top of the robot's other sensors.</p>
+</section>
+
+<section id="limits">
+  <h2>Limitations and next steps<a class="anchor" href="#limits">#</a></h2>
+  <div class="table-wrap"><table>
+    <caption><b>What breaks the method, and what we would try next</b> (the next steps are proposals; none was tested).</caption>
+    <thead><tr><th>Limitation</th><th>Evidence</th><th>Next step</th></tr></thead>
+    <tr><td>Reference patch covered</td><td>2 / 4 detected; the patch darkened 13.5%</td><td>Hold the last clean reference value while only the reference darkens</td></tr>
+    <tr><td>Camera moves</td><td>a 1-pixel shift is about the size of the alarm level; 3 / 72 while drifting</td><td>Track the floor grid in every frame</td></tr>
+    <tr><td>Only walking adults</td><td>every approach was an adult walking; unseen tests had 1–2 walkers</td><td>Test in a hospital, with wheelchairs, beds and carts</td></tr>
+    <tr><td>People near the floor grid</td><td>0 / 6 with two visible people walking around; 17 of the 24 distractor false alarms came while people walked in view</td><td>Use the fact that these people are visible to the camera: suspend judgment while they are nearby</td></tr>
+  </table></div>
+  <ul class="tight">
+    <li>The unseen corners had strong shadows (two at night, one in daytime); we did not test a new corner with faint shadows, and we did not measure shadow strength at corner C.</li>
+    <li>One camera model at one height (1 m). When the shadow first reaches the corner, the person is still about <i>L</i> × <i>h</i> / <i>H</i> away (<i>L</i>: distance from the light to the corner, <i>h</i>: the person's height, <i>H</i>: the light's height), so higher ceilings give less warning. We scope the claim to low-ceiling indoor corridors.</li>
+    <li>Each failure situation has only 4–6 approaches, so their confidence intervals are wide.</li>
+    <li>Daytime corridors with people around raise false alarms: 13 in 4.9 minutes at corner D, all with people nearby.</li>
+    <li>Each approach was labeled once (by one team member, some with our AI assistant); we did not have a second person label a subset independently. Re-checking the first 24 labels with a better tool moved 13 of them 1–5 frames earlier (at most 0.17 s).</li>
+    <li>At corner A, the two floors were recorded by different walkers, at different times of day and with different exposure settings, so the floor effect is confounded with these differences.</li>
+    <li>The first training session deviated from the plan (a single walker, no fast walks, the two paths recorded one after the other). In another session the camera moved by about 4.7 pixels right after the floor grid was set and by about 3 more over the next 15 minutes. We kept both as recorded.</li>
+  </ul>
+  <div class="box honest"><h4>Changes made after seeing results</h4>
+    <p>(1) Before locking, we found and fixed a bug in our own evaluation: alarms for walkers in canceled approaches had been counted as false alarms and used as "nobody" frames in training. Fixing it lowered the alarm threshold, which made the detector more sensitive. (2) Rule B was added after the locked tests (see Method). (3) We later recorded extra approaches so that each new corner and each camera distance has 20; the counting rules were fixed before recording. (4) For the 4 m distance we left out the staged session's normal approaches, which we had first counted as 4 m (Nov 29); this was decided on Dec 4, after their result was known. (5) The "midterm + bug fix" column and the split of the 24 distractor false alarms into 17 and 7 were made after seeing the final results. Apart from the Rule B box and the comparison systems named in each table and paragraph, all unseen-data numbers on this page come from the system as locked.</p>
+  </div>
+</section>
+
+<section id="details">
+  <h2>Training details<a class="anchor" href="#details">#</a></h2>
+  <div class="train">
+    <figure><img src="assets/train_table.png" width="1000" height="704" alt="Rows of the training table: time, darkening features and label." loading="lazy"><figcaption><b>Training table.</b> 95,411 frames from the 7 corner-A sessions, each with 12 features and a label (label 1: 3,535 frames; label 0: 91,876).</figcaption></figure>
+    <figure><img src="assets/train_tree.png" width="900" height="634" alt="First two levels of one decision tree." loading="lazy"><figcaption><b>One tree</b> (top two levels). Each of the 200 trees is grown on a bootstrap sample with both classes weighted equally, tries 3 of the 12 features at each split, and keeps at least 20 frames per leaf. Box colors are scikit-learn's defaults (orange = mostly label 0, blue = mostly label 1), the reverse of the other two training figures.</figcaption></figure>
+    <figure><img src="assets/train_scores.png" width="1224" height="781" alt="Histogram of out-of-fold forest scores for label 0 and label 1 frames with the threshold at -0.7." loading="lazy"><figcaption><b>Out-of-fold scores.</b> Each frame is scored by the forest trained without its session: 96.7% of label-1 frames and 1.0% of label-0 frames score above the locked threshold (−0.7, <i>p</i> ≈ 0.33).</figcaption></figure>
+  </div>
+  <p class="small muted">Implementation: Python, OpenCV, NumPy, pandas and scikit-learn on a laptop CPU. The replay screen in the clip at the top reports about 7 ms of processing per frame (the budget at 30 fps is 33 ms); we did not run a separate timing benchmark. Code, labels and per-frame brightness data (no videos) are in the <a href="https://github.com/starrbbig/now-you-see-me">public repository</a>; the Dec 4 recordings and the 90-minute empty-corridor logs are not included yet.</p>
+</section>
+
+<section id="team">
+  <h2>Team<a class="anchor" href="#team">#</a></h2>
+  <p>KyuHo Kim, WooJoo Kim, JinSeok Seo and YoungJae Lim worked on all parts together, without fixed roles: designing the experiments, recording at the corners (taking turns at the laptop and as walkers), labeling, analysis and presentation.</p>
+  <p class="small muted">AI assistance: we used Claude (Anthropic) as a coding and analysis assistant. It wrote most of the analysis scripts, ran the evaluations, proposed several of the experiment designs and helped check first-visible frames on photos. The team approved every design, recorded all data and reviewed every result reported here.</p>
+</section>
+
+<section id="refs">
+  <h2>References<a class="anchor" href="#refs">#</a></h2>
+  <ol class="refs">
+    <li>F. Naser et al. "ShadowCam: Real-Time Detection of Moving Obstacles Behind a Corner for Autonomous Vehicles." <i>ITSC</i>, 2018.</li>
+    <li>F. Naser et al. "Infrastructure-free NLoS Obstacle Detection for Autonomous Cars." <i>IROS</i>, 2019.</li>
+    <li>K. L. Bouman et al. "Turning Corners into Cameras: Principles and Methods." <i>ICCV</i>, 2017.</li>
+    <li>K. Toyama, J. Krumm, B. Brumitt, B. Meyers. "Wallflower: Principles and Practice of Background Maintenance." <i>ICCV</i>, 1999.</li>
+    <li>L. Breiman. "Random Forests." <i>Machine Learning</i> 45, 2001.</li>
+    <li>N. Scheiner et al. "Seeing Around Street Corners: Non-Line-of-Sight Detection and Tracking In-the-Wild Using Doppler Radar." <i>CVPR</i>, 2020.</li>
+    <li>Y. Schulz et al. "Hearing What You Cannot See: Acoustic Vehicle Detection Around Corners." <i>IEEE Robotics and Automation Letters</i> 6(2), 2021.</li>
+    <li>R. Firoozi et al. "OA-MPC: Occlusion-Aware MPC for Guaranteed Safe Robot Navigation With Unseen Dynamic Obstacles." <i>IEEE Transactions on Control Systems Technology</i> 33(3), 2025.</li>
+  </ol>
+</section>
+
+<section id="cite">
+  <h2>Citation<a class="anchor" href="#cite">#</a></h2>
+  <div class="bib">
+    <button type="button" id="copybib">Copy</button>
+<pre id="bibtex">@misc{team6_2026_nowyouseeme,
+  title  = {Now You See Me: Early Detection of Hidden Pedestrians
+            from Floor Brightness Changes},
   author = {Kim, KyuHo and Kim, WooJoo and Seo, JinSeok and Lim, YoungJae},
   note   = {Course project, Machine Learning (SME3006/AUS3006), Inha University},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://starrbbig.github.io/now-you-see-me/}
 }</pre>
+  </div>
+</section>
 
-<footer>Draft, last updated 2026-12-02.</footer>
 </main>
+
+<footer class="wrap">
+  Team 6 · Four Horsemen · Inha University · Last updated December 2026.<br>
+  Layout inspired by academic project pages such as <a href="https://nerfies.github.io/">Nerfies</a>. Videos are cut before any face becomes visible.
+</footer>
+
+<script>
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // copy BibTeX (if the clipboard is blocked, select the text instead)
+  document.getElementById('copybib').addEventListener('click', function () {
+    var pre = document.getElementById('bibtex'), b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(pre.innerText) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    }, function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      b.textContent = 'Press Ctrl+C';
+    });
+  });
+  // teaser: plays only while visible; click / Enter / Space pauses; reduced motion = no autoplay + native controls
+  (function () {
+    var vids = [].slice.call(document.querySelectorAll('video[autoplay]'));
+    vids.forEach(function (v) {
+      function toggle() {
+        if (v.controls) return;
+        if (v.paused) { v.dataset.userPaused = ''; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else { v.dataset.userPaused = '1'; v.pause(); }
+      }
+      v.addEventListener('click', toggle);
+      v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+    });
+    if (reduce) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }); return; }
+    if (!('IntersectionObserver' in window)) return;
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.dataset.userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { vo.observe(v); });
+  })();
+  // sticky nav: highlight the section under the top 30% of the screen (the last link at the page bottom)
+  // and keep the highlighted link visible inside the sideways-scrolling strip on phones
+  (function () {
+    var ul = document.querySelector('nav.toc ul');
+    var links = [].slice.call(ul.querySelectorAll('a'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null, ticking = false;
+    function update() {
+      ticking = false;
+      var line = window.innerHeight * 0.3, idx = -1;
+      for (var i = 0; i < secs.length; i++) { if (secs[i] && secs[i].getBoundingClientRect().top <= line) idx = i; }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = links.length - 1;
+      var a = idx >= 0 ? links[idx] : null;
+      if (a === current) return;
+      if (current) current.classList.remove('active');
+      current = a;
+      if (a) {
+        a.classList.add('active');
+        var ur = ul.getBoundingClientRect(), ar = a.getBoundingClientRect();
+        ul.scrollBy({ left: (ar.left + ar.width / 2) - (ur.left + ur.width / 2), behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
 </body>
 </html>
