@@ -19,7 +19,6 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b4b8f'/%3E%3Cpath d='M10 6v17h16' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.5 19.5l8-8v8z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>try{if(sessionStorage.getItem('nysmIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
 <style>
   :root{
     --text:#1f2328; --muted:#59636e; --line:#e4e7eb; --soft:#f6f8fa; --accent:#1b4b8f; --accent-soft:#e8f0fb;
@@ -772,7 +771,6 @@
     var ended = false, t0 = null, lastT = 0, ghosts = [], revealX = -1;
     function finish() {
       if (ended) return; ended = true;
-      try { sessionStorage.setItem('nysmIntro', '1'); } catch (e) {}
       box.classList.add('done'); document.body.style.overflow = '';
       setTimeout(function () { box.remove(); }, 900);
     }
