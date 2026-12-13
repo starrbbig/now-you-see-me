@@ -305,6 +305,25 @@
                 border:0; cursor:pointer; padding:6px 8px; letter-spacing:.04em}
   #intro button:hover{color:var(--text)}
   html.no-intro #intro{display:none}
+
+  /* ===== collapsible sections ===== */
+  .fold{display:grid; grid-template-rows:1fr; transition:grid-template-rows .35s ease}
+  .fold>.fold-in{overflow:hidden; min-height:0}
+  .is-closed+.fold{grid-template-rows:0fr}
+  .foldable{cursor:pointer; position:relative; user-select:none}
+  h3.foldable{display:flex; align-items:baseline; gap:10px; padding:10px 0 8px; margin:18px 0 0; border-bottom:1px solid var(--line)}
+  h3.foldable:hover{color:var(--accent)}
+  .foldable .chev{flex:none; display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    font:600 13px/22px var(--sans); text-align:center; transition:transform .3s ease; transform:rotate(90deg)}
+  .foldable.is-closed .chev{transform:rotate(0deg)}
+  h2.foldable .chev{margin-left:12px; vertical-align:middle}
+  .foldable .hint{font:500 12px var(--sans); color:var(--muted); margin-left:auto; letter-spacing:.02em}
+  h2.foldable .hint{margin-left:12px}
+  .fold-in>:first-child{margin-top:14px}
+  .foldbar{display:flex; justify-content:flex-end; gap:8px; margin:6px 0 -10px}
+  .foldbar button{font:500 13px var(--sans); color:var(--accent); background:var(--accent-soft); border:0; border-radius:999px; padding:6px 14px; cursor:pointer}
+  .foldbar button:hover{filter:brightness(.95)}
+  @media print{ .fold{grid-template-rows:1fr!important} .foldbar,.foldable .chev,.foldable .hint{display:none} }
 </style>
 </head>
 <body>
@@ -910,6 +929,53 @@
       var done = false, once = function () { if (!done) { done = true; go(); } };
       document.fonts.load(titleFont()).then(once, once); setTimeout(once, 900);
     } else go();
+  })();
+</script>
+<script>
+  // collapsible sections: each h3 block folds; some whole sections start closed; Results starts open
+  (function () {
+    var main = document.querySelector('main'); if (!main) return;
+    var CLOSED_SECTIONS = ['limits', 'details', 'refs', 'cite'], OPEN_H3_IN = ['results'];
+    var folds = [];
+    function make(head, nodes, closed) {
+      var f = document.createElement('div'); f.className = 'fold';
+      var inn = document.createElement('div'); inn.className = 'fold-in'; f.appendChild(inn);
+      head.parentNode.insertBefore(f, head.nextSibling);
+      nodes.forEach(function (n) { inn.appendChild(n); });
+      head.classList.add('foldable'); head.setAttribute('role', 'button'); head.tabIndex = 0;
+      var ch = document.createElement('span'); ch.className = 'chev'; ch.textContent = '›'; ch.setAttribute('aria-hidden', 'true');
+      var hint = document.createElement('span'); hint.className = 'hint';
+      if (head.tagName === 'H3') head.insertBefore(ch, head.firstChild); else head.insertBefore(ch, head.querySelector('.anchor'));
+      head.appendChild(hint);
+      function set(c) { head.classList.toggle('is-closed', c); head.setAttribute('aria-expanded', String(!c)); hint.textContent = c ? 'show' : 'hide'; }
+      set(closed);
+      function toggle(e) { if (e.target.closest('.anchor')) return; set(!head.classList.contains('is-closed')); }
+      head.addEventListener('click', toggle);
+      head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+      folds.push({ head: head, fold: f, set: set });
+    }
+    main.querySelectorAll('section[id]').forEach(function (sec) {
+      var h2 = sec.querySelector(':scope > h2'); if (!h2) return;
+      if (CLOSED_SECTIONS.indexOf(sec.id) >= 0) {
+        var rest = []; for (var n = h2.nextSibling; n; n = n.nextSibling) rest.push(n);
+        make(h2, rest, true); return;
+      }
+      sec.querySelectorAll(':scope > h3').forEach(function (h3) {
+        var body = [];
+        for (var n = h3.nextSibling; n && !(n.nodeType === 1 && /^H[23]$/.test(n.tagName)); n = n.nextSibling) body.push(n);
+        make(h3, body, OPEN_H3_IN.indexOf(sec.id) < 0);
+      });
+    });
+    // expand all / collapse all
+    var bar = document.createElement('div'); bar.className = 'foldbar';
+    bar.innerHTML = '<button type="button" data-a="0">Expand all</button><button type="button" data-a="1">Collapse all</button>';
+    main.insertBefore(bar, main.firstChild);
+    bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var c = b.dataset.a === '1'; folds.forEach(function (x) { x.set(c); }); });
+    // open the fold that holds a linked target
+    function openFor(el) { while (el && el !== main) { if (el.classList && el.classList.contains('fold')) { var h = el.previousElementSibling; folds.forEach(function (x) { if (x.head === h) x.set(false); }); } el = el.parentNode; } }
+    function onHash() { var id = decodeURIComponent(location.hash.slice(1)); var t = id && document.getElementById(id); if (!t) return; openFor(t); folds.forEach(function (x) { if (x.head.parentNode === t && x.head.tagName === 'H2') x.set(false); }); }
+    window.addEventListener('hashchange', onHash); onHash();
+    window.addEventListener('beforeprint', function () { folds.forEach(function (x) { x.set(false); }); });
   })();
 </script>
 </body>
